@@ -25,3 +25,10 @@
 .social-btn:hover,.social-btn:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent);transform:translateY(-2px);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 28%,transparent)}
 .social-btn:active{transform:translateY(0)}
 .social-icon{flex-shrink:0;display:block}
+
+/* Hero tagline: code-style font, typed out on page load */
+.hero-lede{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:clamp(15px,1.55vw,18px);line-height:1.75;text-align:justify}
+.typing .hero-lede{visibility:hidden}
+.tt-off{color:transparent}
+.tt-on::after{content:"";display:inline-block;width:0;height:1.15em;margin-left:1px;vertical-align:text-bottom;border-right:2px solid var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}

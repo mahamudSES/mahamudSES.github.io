@@ -13,6 +13,7 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
   <SEO page="home" />
   <meta name="theme-color" content="#f4f2e9" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('typing');setTimeout(function(){document.documentElement.classList.remove('typing');},4000);}}catch{}</script>
   <script is:inline>try{const t=localStorage.getItem('mh-theme');if(t)document.documentElement.dataset.theme=t;}catch{}</script>
 </head>
 <body>
@@ -93,6 +94,16 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
     menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu');});
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();menu.focus();}});
+    const lede=document.querySelector<HTMLElement>('.hero-lede');
+    if(lede&&document.documentElement.classList.contains('typing')){
+      const text=(lede.textContent||'').trim();
+      const on=document.createElement('span');on.className='tt-on';
+      const off=document.createElement('span');off.className='tt-off';off.textContent=text;
+      lede.textContent='';lede.append(on,off);
+      let i=0;
+      const step=()=>{i++;on.textContent=text.slice(0,i);off.textContent=text.slice(i);if(i<text.length){setTimeout(step,20+Math.random()*24);}else{setTimeout(()=>{lede.textContent=text;},1600);}};
+      setTimeout(()=>{document.documentElement.classList.remove('typing');step();},900);
+    }
     const mm=gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)',()=>{
       gsap.from('.hero-copy > *, .hero-figure',{opacity:0,y:18,duration:.7,stagger:.075,ease:'power2.out',clearProps:'all'});
