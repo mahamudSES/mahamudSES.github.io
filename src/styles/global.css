@@ -18,3 +18,10 @@
 .hero-lede {
     text-align: justify;
 }
+
+/* Hero social buttons: rounded, outlined in the page accent colour */
+.social-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.social-btn{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 13px;border:1.5px solid var(--accent);border-radius:999px;background:transparent;color:var(--ink);font-size:13px;font-weight:700;line-height:1;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.social-btn:hover,.social-btn:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent);transform:translateY(-2px);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 28%,transparent)}
+.social-btn:active{transform:translateY(0)}
+.social-icon{flex-shrink:0;display:block}

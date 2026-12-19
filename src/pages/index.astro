@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { profile as p } from '../data/profile';
 import SEO from '../components/SEO.astro';
+import SocialButtons from '../components/SocialButtons.astro';
 const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projects'},{label:'About',href:'#about'},{label:'Contact',href:'#contact'}];
 ---
 <!doctype html>
@@ -37,7 +38,7 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
         <p class="hero-lede">Exploring the interface between soil, water and microplastics — through experimental science and data-driven research.</p>
         <p class="affiliation">{p.department}<br/>{p.institution}</p>
         <div class="hero-actions flex flex-wrap items-center gap-3"><a class="button primary" href="#research">Explore my research <span aria-hidden="true">↓</span></a><a class="button secondary" href="/cv/">View academic CV <span aria-hidden="true">→</span></a></div>
-        <div class="socials flex flex-wrap gap-x-5 gap-y-2">{p.links.map(l=><a href={l.url} target="_blank" rel={l.url.startsWith("https://") ? "me noopener noreferrer" : "noopener noreferrer"}>{l.label} <span aria-hidden="true">→</span></a>)}</div>
+        <SocialButtons />
       </div>
       <figure class="hero-figure">
         <div class="hero-photo"><img src="/images/soil-water.webp" alt="Illustrative laboratory settling column containing suspended soil particles in water" width="1200" height="800" fetchpriority="high" /></div>
