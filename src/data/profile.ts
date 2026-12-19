@@ -1,7 +1,15 @@
 export const profile = {
   name: 'Md Mahamud Hasan',
   role: 'Research Assistant',
-  department: 'Department of Soil, Water & Environment',
+  department: 'Department of Soil, Water and Environment',
+  departmentUrl: 'https://bu.ac.bd/department/SWE',
+  institutionUrl: 'https://bu.ac.bd/',
+  supervisor: {
+    name: 'Dr. Ferdouse Zaman Tanu',
+    role: 'Associate Professor',
+    url: 'https://bu.ac.bd/department/SWE/profile/NjA%3D',
+    orcid: 'https://orcid.org/0000-0002-6964-4061',
+  },
   institution: 'University of Barishal',
   location: 'Bangladesh',
   degree: 'M.S. in Soil and Environmental Sciences',

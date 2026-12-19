@@ -53,7 +53,7 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
           {p.interests.map((r,i)=><article class="interest reveal"><div class="interest-icon" aria-hidden="true">{['◉','≈','∿','×'][i]}</div><h3>{r.title}</h3><p>{r.description}</p></article>)}
         </div>
         <article class="feature reveal">
-          <div class="feature-copy"><p class="eyebrow">Master's thesis</p><h3>{p.education[0].work}</h3><p>{p.thesis}</p><p class="small muted">Supervisor: {p.education[0].supervisor}</p><div class="tags"><span>PET</span><span>PVC</span><span>Loam soil</span><span>Freshwater & seawater</span></div></div>
+          <div class="feature-copy"><p class="eyebrow">Master's thesis</p><h3>{p.education[0].work}</h3><p>{p.thesis}</p><p class="small muted">Thesis supervisor: <a href={p.supervisor.url} style="text-decoration:underline;text-underline-offset:3px">{p.supervisor.name}</a></p><div><a class="text-link" href="/research/">Thesis &amp; research overview <span aria-hidden="true">→</span></a></div><div class="tags"><span>PET</span><span>PVC</span><span>Loam soil</span><span>Freshwater & seawater</span></div></div>
           <div class="science-art" aria-label="Conceptual illustration of settling particles, not experimental data" role="img"><div class="water-lines"></div><div class="column"><div class="particle-field">{Array.from({length:48},(_,i)=><i style={`--x:${(i*37+13)%95}%;--y:${(i*19+7)%87}%;--s:${2+i%6}px;--o:${.25+(i%6)*.12};--delay:${i%8}s`}></i>)}</div><div class="sediment"></div></div><span class="art-caption">Conceptual illustration · not experimental data</span></div>
         </article>
         <div class="ongoing reveal"><div><p class="eyebrow">Ongoing research</p><h3>{p.ongoing.title}</h3></div><div><p>{p.ongoing.description}</p></div></div>
@@ -69,9 +69,9 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
     </section>
     <section id="about" class="section about">
       <div class="shell">
-        <div class="section-head"><p class="eyebrow">About & experience</p><h2>Grounded in science.<br/><em>Driven by curiosity.</em></h2><p>I am a research assistant in soil and environmental science at the University of Barishal, working across laboratory research, environmental data analysis and computational approaches to soil–water systems.</p></div>
+        <div class="section-head"><p class="eyebrow">About & experience</p><h2>Grounded in science.<br/><em>Driven by curiosity.</em></h2><p>I am Md Mahamud Hasan, a research assistant in the Department of Soil, Water and Environment at the University of Barishal, Bangladesh. My master’s thesis on microplastics and soil aggregate settling was supervised by Dr. Ferdouse Zaman Tanu.</p></div>
         <div class="about-grid">
-          <div class="credentials reveal"><p class="eyebrow">Academic background</p>{p.education.map(e=><div class="method"><h3>{e.degree}</h3><p>{e.institution} · {e.period}</p></div>)}<div class="credential-divider"></div><p class="eyebrow">Research experience</p><h3>{p.role}</h3><p>{p.department}<br/>{p.institution}, {p.location}<br/>{p.experience.period}</p><a class="text-link" href="/cv/">Academic CV <span aria-hidden="true">→</span></a></div>
+          <div class="credentials reveal"><p class="eyebrow">Academic background</p>{p.education.map(e=><div class="method"><h3>{e.degree}</h3><p>{e.institution} · {e.period}</p></div>)}<div class="credential-divider"></div><p class="eyebrow">Research experience</p><h3>{p.role}</h3><p><a href={p.departmentUrl} style="text-decoration:underline;text-underline-offset:3px">{p.department}</a><br/>{p.institution}, {p.location}<br/>{p.experience.period}</p><a class="text-link" href="/cv/">Academic CV <span aria-hidden="true">→</span></a></div>
           <div class="methods reveal"><h3>Laboratory & analytical methods</h3>{p.methods.map(m=><div class="method"><h4>{m.title}</h4><p>{m.detail}</p></div>)}</div>
         </div>
         <div class="skills reveal"><h3>Technical toolkit</h3><div class="skill-grid">{p.skills.map(s=><div><h4>{s.label}</h4><div class="tags">{s.tools.map(t=><span>{t}</span>)}</div></div>)}</div></div>
