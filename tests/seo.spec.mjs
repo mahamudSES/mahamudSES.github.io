@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const base = 'https://mahamudses.github.io';
-for (const [path, type] of [['/', 'ProfilePage'], ['/cv/', 'WebPage'], ['/research/', 'WebPage']]) {
+for (const [path, type] of [['/', 'ProfilePage'], ['/cv/', 'WebPage']]) {
   test('SEO metadata and linked identity: ' + path, async ({ page }) => {
     await page.goto(path);
     await expect(page).toHaveTitle(/Md Mahamud Hasan/);
@@ -23,7 +23,7 @@ for (const [path, type] of [['/', 'ProfilePage'], ['/cv/', 'WebPage'], ['/resear
     expect(person.sameAs).toContain('https://orcid.org/0009-0005-8158-8452');
     const supervisor = schema['@graph'].find(node => node.name === 'Dr. Ferdouse Zaman Tanu');
     const department = schema['@graph'].find(node => node.name === 'Department of Soil, Water and Environment');
-    const thesis = schema['@graph'].find(node => node['@id'] === base + '/research/#thesis');
+    const thesis = schema['@graph'].find(node => node['@id'] === base + '/#thesis');
     expect(supervisor.url).toBe('https://bu.ac.bd/department/SWE/profile/NjA%3D');
     expect(supervisor.sameAs).toContain('https://orcid.org/0000-0002-6964-4061');
     expect(person.sameAs).not.toContain(supervisor.url);
@@ -31,10 +31,10 @@ for (const [path, type] of [['/', 'ProfilePage'], ['/cv/', 'WebPage'], ['/resear
     expect(thesis.author['@id']).toBe(person['@id']);
     expect(thesis.contributor.roleName).toBe('Thesis supervisor');
     expect(thesis.contributor.contributor['@id']).toBe(supervisor['@id']);
-    expect(profile.mainEntity['@id']).toBe(path === '/research/' ? thesis['@id'] : person['@id']);
+    expect(profile.mainEntity['@id']).toBe(person['@id']);
     expect(profile.url).toBe(base + path);
     expect(schema['@graph'].find(node => node['@type'] === 'WebSite').url).toBe(base + '/');
-    if (path !== '/research/') expect(await page.locator('a[rel~="me"]').count()).toBeGreaterThanOrEqual(4);
+    expect(await page.locator('a[rel~="me"]').count()).toBeGreaterThanOrEqual(4);
     await expect(page.locator('main')).toContainText('Dr. Ferdouse Zaman Tanu');
     await expect(page.locator('main a[href="https://bu.ac.bd/department/SWE/profile/NjA%3D"]')).toBeVisible({timeout: 10000});
     if (path === '/') {
@@ -44,12 +44,12 @@ for (const [path, type] of [['/', 'ProfilePage'], ['/cv/', 'WebPage'], ['/resear
       await expect(page.locator('main')).toContainText('CGPA');
       await expect(page.getByRole('button', { name: 'Print / Save PDF' })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute('href', '/cv.pdf');
-    } else {
-      await expect(page.locator('main')).toContainText('AI-based microplastic classification');
-      await expect(page.locator('main')).toContainText('synthetic data');
+    }
+    await expect(page.locator('main')).toContainText('AI-based microplastic classification');
+    await expect(page.locator('a[href="/research/"]')).toHaveCount(0);
+    if (path === '/') {
       await expect(page.locator('#thesis')).toBeVisible();
-      await page.setViewportSize({width: 375, height: 812});
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      await expect(page.locator('#classification')).toBeVisible();
     }
   });
 }
@@ -58,7 +58,7 @@ test('crawl files, verification, social image and CV are accessible', async ({ r
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBeTruthy();
   expect(await sitemap.text()).toContain('<loc>' + base + '/cv/</loc>');
-  expect(await sitemap.text()).toContain('<loc>' + base + '/research/</loc>');
+  expect(await sitemap.text()).not.toContain('<loc>' + base + '/research/</loc>');
   const robots = await request.get('/robots.txt');
   expect(robots.ok()).toBeTruthy();
   expect(await robots.text()).toContain('Sitemap: ' + base + '/sitemap.xml');
@@ -67,6 +67,8 @@ test('crawl files, verification, social image and CV are accessible', async ({ r
   const llms = await request.get('/llms.txt');
   expect(llms.ok()).toBeTruthy();
   const content = (await llms.text()).toLowerCase();
+  expect(content).toContain(base + '/#research');
+  expect(content).not.toContain(base + '/research/');
   for (const keyword of ['soil & environmental science', 'soil & environmental sciences', 'soil and environmental science', 'soil and environmental sciences', 'soil, water and environment']) {
     expect(content).toContain(keyword);
   }
@@ -85,8 +87,10 @@ test('crawl files, verification, social image and CV are accessible', async ({ r
 
 test.describe('static research content', () => {
   test.use({ javaScriptEnabled: false });
-  test('research page is readable without JavaScript', async ({ page }) => {
+  test('old research URL redirects to homepage research even without JavaScript', async ({ page }) => {
     await page.goto('/research/');
+    await expect(page).toHaveURL(/\/#research$/);
+    await expect(page.locator('#research')).toBeVisible();
     await expect(page.locator('main')).toContainText('Dr. Ferdouse Zaman Tanu');
     await expect(page.locator('main')).toContainText('University of Barishal');
   });

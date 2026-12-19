@@ -46,7 +46,7 @@ export const profile = {
   },
   ongoing: {
     "title": "Multimodal microplastic classification",
-    "description": "Exploring machine learning and deep learning approaches to microplastic polymer identification using spectroscopic and microscopy data, including FTIR, Raman, SEM, TEM, VIS–NIR–SWIR and Nile Red fluorescence imaging. Research is in progress; no results are claimed."
+    "description": "Exploring AI-based microplastic classification through machine learning and deep learning approaches to polymer identification using spectroscopic and microscopy data, including FTIR, Raman, SEM, TEM, VIS–NIR–SWIR and Nile Red fluorescence imaging. Research is in progress; no results are claimed."
   },
   academicProjects: [
     {
@@ -65,7 +65,7 @@ export const profile = {
       "context": "Undergraduate final-year course project"
     }
   ],
-  thesis: 'My thesis investigated how PET and PVC microplastics of different size classes influence the settling behavior of loam soil aggregates in freshwater and seawater under controlled laboratory conditions.',
+  thesis: 'My thesis investigated how PET and PVC microplastics of different size classes influence the settling behavior of loam soil aggregates in freshwater and seawater under controlled laboratory conditions. The study focuses on measured settling behaviour, without assuming terminal settling.',
   links: [
     { label: 'Email', url: 'mailto:mmahamud19.ses@bu.ac.bd' },
     { label: 'GitHub', url: 'https://github.com/mahamudSES' },

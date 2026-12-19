@@ -4,7 +4,7 @@
 
 ## Main pages
 - [Academic portfolio](https://mahamudses.github.io/): Research interests, thesis, ongoing research, selected projects and experience.
-- [Research overview](https://mahamudses.github.io/research/): thesis supervision, microplastic–soil aggregate settling and ongoing AI-based microplastic classification.
+- [Research section](https://mahamudses.github.io/#research): thesis supervision, microplastic–soil aggregate settling and ongoing AI-based microplastic classification.
 - [Academic CV](https://mahamudses.github.io/cv/): Education, academic projects, research experience, laboratory techniques and computing skills.
 - [Download CV](https://mahamudses.github.io/cv.pdf): Public PDF version.
 
