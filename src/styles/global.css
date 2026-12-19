@@ -32,3 +32,6 @@
 .tt-off{color:transparent}
 .tt-on::after{content:"";display:inline-block;width:0;height:1.15em;margin-left:1px;vertical-align:text-bottom;border-right:2px solid var(--accent);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
+
+/* Text selection highlight */
+::selection{background:color-mix(in srgb,var(--accent) 25%,transparent)}
