@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile as p } from '../data/profile';
+import SEO from '../components/SEO.astro';
 const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projects'},{label:'About',href:'#about'},{label:'Contact',href:'#contact'}];
 ---
 <!doctype html>
@@ -8,11 +9,9 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Md Mahamud Hasan — research assistant in soil, water and environmental sciences, exploring microplastics, sediment transport and machine learning." />
+  <SEO page="home" />
   <meta name="theme-color" content="#f4f2e9" />
-  <link rel="canonical" href="https://mahamudses.github.io/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <title>Md Mahamud Hasan — Environmental Research</title>
   <script is:inline>try{const t=localStorage.getItem('mh-theme');if(t)document.documentElement.dataset.theme=t;}catch{}</script>
 </head>
 <body>
@@ -38,7 +37,7 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
         <p class="hero-lede">Exploring the interface between soil, water and microplastics — through experimental science and data-driven research.</p>
         <p class="affiliation">{p.department}<br/>{p.institution}</p>
         <div class="hero-actions flex flex-wrap items-center gap-3"><a class="button primary" href="#research">Explore my research <span aria-hidden="true">↓</span></a><a class="button secondary" href="/cv/">View academic CV <span aria-hidden="true">→</span></a></div>
-        <div class="socials flex flex-wrap gap-x-5 gap-y-2">{p.links.map(l=><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label} <span aria-hidden="true">→</span></a>)}</div>
+        <div class="socials flex flex-wrap gap-x-5 gap-y-2">{p.links.map(l=><a href={l.url} target="_blank" rel={l.url.startsWith("https://") ? "me noopener noreferrer" : "noopener noreferrer"}>{l.label} <span aria-hidden="true">→</span></a>)}</div>
       </div>
       <figure class="hero-figure">
         <div class="hero-photo"><img src="/images/soil-water.webp" alt="Illustrative laboratory settling column containing suspended soil particles in water" width="1200" height="800" fetchpriority="high" /></div>
@@ -68,7 +67,7 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
     </section>
     <section id="about" class="section about">
       <div class="shell">
-        <div class="section-head"><p class="eyebrow">About & experience</p><h2>Grounded in science.<br/><em>Driven by curiosity.</em></h2><p>I work across laboratory research, environmental data analysis and computational approaches to understanding soil–water systems.</p></div>
+        <div class="section-head"><p class="eyebrow">About & experience</p><h2>Grounded in science.<br/><em>Driven by curiosity.</em></h2><p>I am a research assistant in soil and environmental science at the University of Barishal, working across laboratory research, environmental data analysis and computational approaches to soil–water systems.</p></div>
         <div class="about-grid">
           <div class="credentials reveal"><p class="eyebrow">Academic background</p>{p.education.map(e=><div class="method"><h3>{e.degree}</h3><p>{e.institution} · {e.period}</p></div>)}<div class="credential-divider"></div><p class="eyebrow">Research experience</p><h3>{p.role}</h3><p>{p.department}<br/>{p.institution}, {p.location}<br/>{p.experience.period}</p><a class="text-link" href="/cv/">Academic CV <span aria-hidden="true">→</span></a></div>
           <div class="methods reveal"><h3>Laboratory & analytical methods</h3>{p.methods.map(m=><div class="method"><h4>{m.title}</h4><p>{m.detail}</p></div>)}</div>
@@ -76,7 +75,7 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
         <div class="skills reveal"><h3>Technical toolkit</h3><div class="skill-grid">{p.skills.map(s=><div><h4>{s.label}</h4><div class="tags">{s.tools.map(t=><span>{t}</span>)}</div></div>)}</div></div>
       </div>
     </section>
-    <section id="contact" class="contact section"><div class="shell contact-inner"><div><p class="eyebrow">Get in touch</p><h2>Let's connect.</h2><p>For research discussions, collaborations and professional connections.</p></div><div class="contact-links">{p.links.map(l=><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}<span aria-hidden="true">→</span></a>)}</div></div></section>
+    <section id="contact" class="contact section"><div class="shell contact-inner"><div><p class="eyebrow">Get in touch</p><h2>Let's connect.</h2><p>For research discussions, collaborations and professional connections.</p></div><div class="contact-links">{p.links.map(l=><a href={l.url} target="_blank" rel={l.url.startsWith("https://") ? "me noopener noreferrer" : "noopener noreferrer"}>{l.label}<span aria-hidden="true">→</span></a>)}</div></div></section>
   </main>
   <footer class="shell footer"><span>© {new Date().getFullYear()} Md Mahamud Hasan</span><a href="#main">Back to top ↑</a></footer>
   <script>

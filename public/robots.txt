@@ -1,0 +1,12 @@
+# Public academic portfolio: permit discovery and search crawling.
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Search visibility is independent of model-training crawling.
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://mahamudses.github.io/sitemap.xml

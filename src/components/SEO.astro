@@ -1,0 +1,91 @@
+---
+import { profile as p } from '../data/profile';
+
+interface Props {
+  page?: 'home' | 'cv';
+}
+
+const { page = 'home' } = Astro.props;
+const base = 'https://mahamudses.github.io';
+const home = base + '/';
+const canonical = page === 'cv' ? base + '/cv/' : home;
+const title = page === 'cv'
+  ? 'Academic CV | Md Mahamud Hasan | Soil & Environmental Sciences'
+  : 'Md Mahamud Hasan | Soil & Environmental Sciences';
+const description = page === 'cv'
+  ? 'Academic CV of Md Mahamud Hasan, Research Assistant at the University of Barishal: education, soil and environmental science research, laboratory methods and machine learning.'
+  : 'Md Mahamud Hasan (mahamudSES) is a Research Assistant at the University of Barishal, studying microplastics, soil–water interactions, sediment transport and environmental machine learning.';
+const image = base + '/og-image.png';
+const imageAlt = 'Md Mahamud Hasan — Soil & Environmental Sciences, University of Barishal; illustrative soil–water settling column.';
+const personId = home + '#person';
+const websiteId = home + '#website';
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name: p.name,
+  alternateName: 'mahamudSES',
+  url: home,
+  jobTitle: p.role,
+  description: 'Research Assistant in the Department of Soil, Water & Environment at the University of Barishal, Bangladesh. Research interests include microplastics, soil aggregation, particle transport and environmental machine learning.',
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: p.institution,
+    department: { '@type': 'Organization', name: p.department },
+  },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: p.institution },
+  knowsAbout: [
+    'Soil and environmental sciences',
+    'Soil, water and environment',
+    ...p.interests.map(interest => interest.title),
+    'Microplastic polymer classification',
+    'Environmental machine learning',
+    'Sediment transport',
+    'FTIR and Raman spectroscopy',
+  ],
+  sameAs: p.links.filter(link => /^https:\/\//.test(link.url)).map(link => link.url),
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  url: home,
+  name: 'Md Mahamud Hasan — Academic Portfolio',
+  alternateName: 'mahamudSES',
+  inLanguage: 'en',
+  publisher: { '@id': personId },
+};
+const pageData = {
+  '@type': page === 'home' ? 'ProfilePage' : 'WebPage',
+  '@id': canonical + '#webpage',
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'en',
+  isPartOf: { '@id': websiteId },
+  mainEntity: { '@id': personId },
+  about: { '@id': personId },
+};
+const schema = { '@context': 'https://schema.org', '@graph': [person, website, pageData] };
+// Prevent literal closing-tag sequences from breaking the JSON-LD script.
+const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c');
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={p.name} />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content={page === 'home' ? 'profile' : 'website'} />
+<meta property="og:site_name" content="Md Mahamud Hasan — Academic Portfolio" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />
+<script type="application/ld+json" set:html={schemaJson} is:inline></script>

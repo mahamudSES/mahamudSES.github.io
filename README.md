@@ -43,3 +43,12 @@ The public profile README and linked GitHub repositories are the sources for the
 - https://github.com/mahamudSES/mahamudSES/blob/main/README.md
 - https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity
 - https://github.com/mahamudSES/ML-project
+
+## SEO and discovery
+
+- `src/components/SEO.astro` supplies one canonical URL, title, description, social preview and linked JSON-LD graph per page.
+- `public/sitemap.xml` lists both canonical HTML pages; `robots.txt` references it and permits search crawlers, including OAI-SearchBot. GPTBot training crawling is separately disallowed.
+- `public/llms.txt` is an experimental supplementary text guide, not a required SEO standard. Keep its descriptions and links aligned with the public profile and CV as the website evolves.
+- `public/og-image.png` is a 1200 × 630 social sharing card using the existing illustrative image.
+- Keep the existing Google verification HTML file in `public/`. Submit the sitemap URL in Google Search Console or Bing Webmaster Tools when signed in.
+- `tests/seo.spec.mjs` checks both HTML pages, structured data, crawl documents, image dimensions, verification and the PDF route.

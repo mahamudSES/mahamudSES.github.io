@@ -1,14 +1,15 @@
 ---
 import '../styles/global.css';
 import { profile as p } from '../data/profile';
+import SEO from '../components/SEO.astro';
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content="Academic curriculum vitae of Md Mahamud Hasan."/><title>Academic CV — Md Mahamud Hasan</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="canonical" href="https://mahamudses.github.io/cv/"/><script is:inline>try{const t=localStorage.getItem('mh-theme');if(t)document.documentElement.dataset.theme=t;}catch{}</script></head>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><SEO page="cv" /><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><script is:inline>try{const t=localStorage.getItem('mh-theme');if(t)document.documentElement.dataset.theme=t;}catch{}</script></head>
 <body>
 <header class="header"><div class="shell nav-inner"><a class="brand" href="/"><span class="brand-mark">mh<span>.</span></span><span class="brand-text">Mahamud Hasan</span></a><a class="text-link" style="margin-left:auto" href="/">← Portfolio</a></div></header>
 <main class="cv shell"><div class="cv-actions"><p class="eyebrow">Academic CV</p><div class="cv-buttons"><a class="button primary" href="/cv.pdf" download="Md_Mahamud_Hasan_CV.pdf">Download CV (PDF)</a><button id="print" class="button secondary">Print / Save PDF</button></div></div><h1>{p.name}</h1><p class="cv-role">{p.role} · {p.institution}, {p.location}</p><p>{p.department}</p>
-<div class="socials cv-links">{p.links.map(l=><a href={l.url} target={l.url.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer">{l.label === "Email" ? p.email : l.label} →</a>)}</div>
+<div class="socials cv-links">{p.links.map(l=><a href={l.url} target={l.url.startsWith("mailto:") ? undefined : "_blank"} rel={l.url.startsWith("https://") ? "me noopener noreferrer" : "noopener noreferrer"}>{l.label === "Email" ? p.email : l.label} →</a>)}</div>
 <section><h2>Education</h2>{p.education.map(e=><article class="cv-item"><div class="cv-entry-head"><h3>{e.degree}</h3><p class="cv-date">{e.period}</p></div><p>{e.institution} · CGPA: {e.cgpa}</p><p><strong>{e.workLabel}:</strong> {e.work}</p>{e.supervisor && <p><strong>Supervisor:</strong> {e.supervisor}</p>}<p><strong>Relevant coursework:</strong> {e.coursework}</p></article>)}</section>
 <section><h2>Research experience</h2><div class="cv-entry-head"><h3>{p.role}</h3><p class="cv-date">{p.experience.period}</p></div><p>{p.department}, {p.institution}</p><ul>{p.experience.activities.map(a=><li>{a}</li>)}</ul><h3>Master's thesis</h3><p>{p.thesis}</p></section>
 <section><h2>Ongoing research</h2><h3>{p.ongoing.title}</h3><p>{p.ongoing.description}</p></section>

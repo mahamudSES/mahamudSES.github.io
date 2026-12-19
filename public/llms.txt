@@ -1,0 +1,29 @@
+# Md Mahamud Hasan — Academic Portfolio
+
+> Md Mahamud Hasan (mahamudSES) is a Research Assistant at the University of Barishal, Bangladesh, in the Department of Soil, Water & Environment. His work focuses on soil–water interactions, microplastics, sediment transport, and environmental machine learning.
+
+## Main pages
+- [Academic portfolio](https://mahamudses.github.io/): Research interests, thesis, ongoing research, selected projects and experience.
+- [Academic CV](https://mahamudses.github.io/cv/): Education, academic projects, research experience, laboratory techniques and computing skills.
+- [Download CV](https://mahamudses.github.io/cv.pdf): Public PDF version.
+
+## Academic background
+- Master of Science (Thesis) in Soil & Environmental Sciences, University of Barishal, 2024–2026.
+- Bachelor of Science in Soil & Environmental Sciences, University of Barishal, 2019–2024.
+- Research Assistant, September 2024–present, Department of Soil, Water & Environment, University of Barishal.
+- The degree field is soil and environmental sciences (also written soil & environmental sciences; singular field variants: soil and environmental science, soil & environmental science). The department's subject area is soil, water and environment.
+
+## Research
+- Master's thesis: Settling Behaviour of Microplastic-Induced Soil Aggregates in Different Water Systems. The research investigates how PET and PVC microplastics of varying sizes affect settling behaviour of loam soil aggregates in freshwater and seawater under controlled laboratory conditions.
+- Research interests: microplastic effects on soil aggregation, organic carbon and organic matter; soil particle transport and deposition; sediment transport modelling; environmental prediction and machine learning.
+- Ongoing research: multimodal microplastic classification, exploring machine learning and deep learning using FTIR, Raman, SEM, TEM, VIS–NIR–SWIR and Nile Red fluorescence imaging. Research in progress; no results are claimed.
+- [Observed vs. theoretical settling velocity](https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity): educational Python workflow using synthetic data, not experimental validation.
+- [ML-project](https://github.com/mahamudSES/ML-project): machine learning repository.
+
+## Academic identity
+- [GitHub](https://github.com/mahamudSES)
+- [LinkedIn](https://linkedin.com/in/mdmahamudhasan)
+- [ResearchGate](https://researchgate.net/profile/Md-Mahamud-Hasan-3)
+- [ORCID](https://orcid.org/0009-0005-8158-8452)
+
+This is a supplementary plain-text guide. For authoritative current information, consult the portfolio and CV pages.
