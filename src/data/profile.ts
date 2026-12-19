@@ -8,7 +8,7 @@ export const profile = {
   email: "mmahamud19.ses@bu.ac.bd",
   education: [
     {
-      "degree": "Master of Science in Soil & Environmental Sciences",
+      "degree": "Master of Science (Thesis) in Soil & Environmental Sciences",
       "institution": "University of Barishal",
       "period": "2024–2026",
       "cgpa": "3.69 / 4.00",
