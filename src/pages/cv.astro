@@ -1,0 +1,23 @@
+---
+import '../styles/global.css';
+import { profile as p } from '../data/profile';
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content="Academic CV summary of Md Mahamud Hasan."/><title>Academic CV — Md Mahamud Hasan</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="canonical" href="https://mahamudses.github.io/cv/"/><script is:inline>try{const t=localStorage.getItem('mh-theme');if(t)document.documentElement.dataset.theme=t;}catch{}</script></head>
+<body>
+<header class="header"><div class="shell nav-inner"><a class="brand" href="/"><span class="brand-mark">mh<span>.</span></span><span class="brand-text">Mahamud Hasan</span></a><a class="text-link" style="margin-left:auto" href="/">← Portfolio</a></div></header>
+<main class="cv shell"><div class="cv-actions"><p class="eyebrow">Academic CV</p><button id="print" class="button primary">Print / Save PDF</button></div><h1>{p.name}</h1><p class="cv-role">{p.role} · {p.institution}, {p.location}</p><p>{p.department}</p>
+<div class="socials cv-links">{p.links.map(l=><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label} →</a>)}</div>
+<section><h2>Education</h2><p>{p.degree}</p></section>
+<section><h2>Research experience</h2><h3>{p.role}</h3><p>{p.department}, {p.institution}</p><p>Laboratory research on soil–water systems, soil aggregation, settling behavior and particle transport.</p><h3>Master's thesis</h3><p>{p.thesis}</p></section>
+<section><h2>Research interests</h2><ul>{p.interests.map(i=><li>{i.title} — {i.description}</li>)}</ul></section>
+<section><h2>Laboratory methods</h2>{p.methods.map(m=><div class="cv-item"><h3>{m.title}</h3><p>{m.detail}</p></div>)}</section>
+<section><h2>Technical skills</h2>{p.skills.map(s=><p><strong>{s.label}:</strong> {s.tools.join(', ')}</p>)}</section>
+<section><h2>Projects</h2><p><a href="https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity">Observed vs. theoretical settling velocity</a> — reproducible educational Python workflow using synthetic data.</p><p><a href="https://github.com/mahamudSES/ML-project">ML-project</a> — GitHub repository.</p></section>
+</main>
+<script>document.querySelector('#print')?.addEventListener('click',()=>window.print());</script>
+<style>
+.cv{max-width:840px;padding-block:55px 80px}.cv-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:23px}.cv h1{font-size:clamp(45px,7vw,75px);margin-bottom:12px}.cv-role{font-weight:700}.cv-links{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 28px}.cv section{border-top:1px solid var(--line);padding:23px 0}.cv h2{font-size:31px;letter-spacing:-.03em;margin-bottom:15px}.cv h3{font-size:20px;margin:12px 0 4px}.cv p,.cv li{font-size:14px}.cv ul{padding-left:20px;list-style:disc}.cv li{margin:6px 0}.cv section a{text-decoration:underline;text-underline-offset:3px}@media print{.header,.cv-actions{display:none}.cv{width:100%;max-width:100%;padding:0}.cv h1{font-size:33pt}.cv section{padding:10px 0;break-inside:avoid}.cv h2{font-size:16pt}.cv h3{font-size:11pt}.cv p,.cv li{font-size:10pt}body{background:white;color:black}.cv-links{margin:10px 0}.cv a{color:black}@page{margin:15mm}}
+</style>
+</body></html>
