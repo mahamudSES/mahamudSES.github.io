@@ -62,7 +62,7 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
     <section id="projects" class="section shell">
       <div class="section-head"><p class="eyebrow">Selected work</p><h2>From observation<br/><em>to computation.</em></h2><p>Reproducible workflows and code for environmental data analysis.</p></div>
       <div class="project-grid">
-        <article class="project reveal"><div class="project-image"><img src="/images/settling-example.png" alt="Synthetic example comparing Feret diameter and settling velocity in freshwater and seawater" width="900" height="500" loading="lazy"/></div><div class="project-body"><p class="eyebrow">Python · Jupyter · Visualization</p><h3>Observed vs. theoretical settling velocity</h3><p>Educational workflow comparing synthetic observed velocities with Stokes-law calculations. Includes visualizations and summary tables.</p><p class="project-note">Synthetic data only; not original research measurements or validation of terminal settling.</p><a class="text-link" href="https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity" target="_blank" rel="noopener noreferrer">Explore repository <span aria-hidden="true">→</span></a></div></article>
+        <article class="project reveal"><div class="project-image settling-carousel" aria-label="Synthetic settling velocity figures"><div class="settling-track"><img src="https://raw.githubusercontent.com/mahamudSES/observed-vs-theoretical-settling-velocity/main/outputs/feret_stokes.png" alt="Feret diameter and settling velocity (synthetic data)" width="900" height="500" loading="lazy"/><img src="https://raw.githubusercontent.com/mahamudSES/observed-vs-theoretical-settling-velocity/main/outputs/exp_vs_theo_by_size_range.png" alt="Observed versus calculated velocity (synthetic data)" width="900" height="500" loading="lazy"/><img src="https://raw.githubusercontent.com/mahamudSES/observed-vs-theoretical-settling-velocity/main/outputs/Normal_OF_Heatmap.png" alt="Mean individual velocity ratios (synthetic data)" width="900" height="500" loading="lazy"/><img src="https://raw.githubusercontent.com/mahamudSES/observed-vs-theoretical-settling-velocity/main/outputs/D50_OF_Heatmap.png" alt="Median-based velocity ratios (synthetic data)" width="900" height="500" loading="lazy"/></div><div class="settling-dots" hidden><button type="button" aria-label="Show figure 1" aria-pressed="true"></button><button type="button" aria-label="Show figure 2" aria-pressed="false"></button><button type="button" aria-label="Show figure 3" aria-pressed="false"></button><button type="button" aria-label="Show figure 4" aria-pressed="false"></button><button type="button" class="settling-pause" aria-label="Pause slideshow">Ⅱ</button></div></div><div class="project-body"><p class="eyebrow">Python · Jupyter · Visualization</p><h3>Observed vs. theoretical settling velocity</h3><p>Educational workflow comparing synthetic observed velocities with Stokes-law calculations. Includes visualizations and summary tables.</p><p class="project-note">Synthetic data only; not original research measurements or validation of terminal settling.</p><div class="settling-link-wrap"><a class="settling-link" href="https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>Explore repository<svg class="settling-git" aria-hidden="true" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path d="M16 2 30 16 16 30 2 16Z"/><path d="M11 7 22 18M16 12V23"/></g><g fill="currentColor"><circle cx="16" cy="12" r="2.6"/><circle cx="22" cy="18" r="2.6"/><circle cx="16" cy="23" r="2.6"/></g></svg></a></div></div></article>
         <article class="project reveal"><div class="project-image code-art" aria-hidden="true"><div class="code-window"><span>ML-project</span><div class="code-lines"><i></i><i></i><i></i><i></i><i></i></div><b>&gt;_</b></div></div><div class="project-body"><p class="eyebrow">GitHub repository</p><h3>ML-project</h3><p>Machine learning project repository. Explore the source directly on GitHub for its current contents.</p><a class="text-link" href="https://github.com/mahamudSES/ML-project" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">→</span></a></div></article>
       </div>
       <a class="text-link all-projects" href="https://github.com/mahamudSES?tab=repositories" target="_blank" rel="noopener noreferrer">All GitHub repositories <span aria-hidden="true">→</span></a>
@@ -110,5 +110,43 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
       gsap.utils.toArray<HTMLElement>('.reveal').forEach(el=>gsap.from(el,{opacity:0,y:20,duration:.65,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 94%',once:true},clearProps:'all'}));
     });
   </script>
+<style>
+.settling-carousel{position:relative;overflow:hidden;background:#fff}
+.settling-track{display:flex;height:100%;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.settling-carousel .settling-track img{flex:0 0 100%;width:100%;min-width:0;height:100%;object-fit:contain}
+.settling-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:3px 8px;border-radius:99px;background:rgba(20,30,25,.78);backdrop-filter:blur(6px)}
+.settling-dots[hidden]{display:none}
+.settling-dots button{display:grid;place-items:center;width:24px;height:24px;border:0;background:transparent;color:white;cursor:pointer;padding:0}
+.settling-dots button:not(.settling-pause)::after{content:'';width:7px;height:7px;border-radius:99px;background:#ffffff88;transition:width .25s,background .25s}
+.settling-dots button[aria-pressed=true]::after{width:20px;background:white}
+.settling-link-wrap{display:flex;justify-content:center;margin-top:18px}
+.settling-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid currentColor;border-radius:99px;padding:11px 17px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s}
+.settling-link svg{width:20px;height:20px;flex-shrink:0}
+.settling-git{transition:transform .25s}
+.settling-link:hover{background:color-mix(in srgb,currentColor 8%,transparent);transform:translateY(-2px);box-shadow:0 4px 12px #00000012}
+.settling-link:hover .settling-git{transform:rotate(12deg)}
+@media(prefers-reduced-motion:reduce){.settling-track,.settling-link,.settling-git{transition:none}.settling-link:hover{transform:none}}
+</style>
+<script>
+const gallery=document.querySelector<HTMLElement>('.settling-carousel');
+if(gallery){
+const track=gallery.querySelector<HTMLElement>('.settling-track')!;
+const controls=gallery.querySelector<HTMLElement>('.settling-dots')!;
+const dots=Array.from(controls.querySelectorAll<HTMLButtonElement>('button[aria-pressed]'));
+const pause=controls.querySelector<HTMLButtonElement>('.settling-pause')!;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let index=0,stopped=reduced.matches,hover=false,focused=false,start=0;
+function show(n:number){index=(n+dots.length)%dots.length;track.style.transform='translateX(-'+index*100+'%)';dots.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));}
+function sync(){pause.textContent=stopped?'▶':'Ⅱ';pause.setAttribute('aria-label',stopped?'Play slideshow':'Pause slideshow');}
+controls.hidden=false;sync();dots.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+pause.addEventListener('click',()=>{stopped=!stopped;sync()});
+gallery.addEventListener('mouseenter',()=>hover=true);gallery.addEventListener('mouseleave',()=>hover=false);
+gallery.addEventListener('focusin',()=>focused=true);gallery.addEventListener('focusout',e=>{focused=gallery.contains(e.relatedTarget as Node)});
+gallery.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
+gallery.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>40)show(index+(d<0?1:-1))},{passive:true});
+reduced.addEventListener('change',e=>{if(e.matches){stopped=true;sync()}});
+setInterval(()=>{if(!stopped&&!hover&&!focused&&!document.hidden)show(index-1)},4000);
+}
+</script>
 </body>
 </html>
