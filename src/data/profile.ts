@@ -8,7 +8,6 @@ export const profile = {
     name: 'Dr. Ferdouse Zaman Tanu',
     role: 'Associate Professor',
     url: 'https://bu.ac.bd/department/SWE/profile/NjA%3D',
-    orcid: 'https://orcid.org/0000-0002-6964-4061',
   },
   institution: 'University of Barishal',
   location: 'Bangladesh',

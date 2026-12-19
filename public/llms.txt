@@ -1,6 +1,6 @@
 # Md Mahamud Hasan — Academic Portfolio
 
-> Md Mahamud Hasan (mahamudSES) is a Research Assistant at the University of Barishal, Bangladesh, in the Department of Soil, Water and Environment. His work focuses on soil–water interactions, microplastics, sediment transport, and environmental machine learning.
+> Md Mahamud Hasan (mahamudSES) is a Research Assistant at the University of Barishal, Bangladesh, in the Department of Soil, Water and Environment. His work focuses on soil–water interactions, microplastics, sediment transport, and environmental machine learning. He was a master’s thesis student (2024–2026) of Dr. Ferdouse Zaman Tanu, Associate Professor at the University of Barishal.
 
 ## Main pages
 - [Academic portfolio](https://mahamudses.github.io/): Research interests, thesis, ongoing research, selected projects and experience.
@@ -16,7 +16,7 @@
 
 ## Research
 - Master's thesis: Settling Behaviour of Microplastic-Induced Soil Aggregates in Different Water Systems. The research investigates how PET and PVC microplastics of varying sizes affect settling behaviour of loam soil aggregates in freshwater and seawater under controlled laboratory conditions.
-- Thesis supervisor: [Dr. Ferdouse Zaman Tanu](https://bu.ac.bd/department/SWE/profile/NjA%3D), Associate Professor in the [Department of Soil, Water and Environment](https://bu.ac.bd/department/SWE), University of Barishal. The supervision is stated in Md Mahamud Hasan’s portfolio and CV; the faculty profile identifies the supervisor. [Supervisor ORCID](https://orcid.org/0000-0002-6964-4061).
+- Thesis supervisor: [Dr. Ferdouse Zaman Tanu](https://bu.ac.bd/department/SWE/profile/NjA%3D), Associate Professor in the [Department of Soil, Water and Environment](https://bu.ac.bd/department/SWE), University of Barishal. The supervision is stated in Md Mahamud Hasan’s portfolio and CV; the faculty profile identifies the supervisor.
 - Research interests: microplastic effects on soil aggregation, organic carbon and organic matter; soil particle transport and deposition; sediment transport modelling; environmental prediction and machine learning.
 - Ongoing research: multimodal microplastic classification, exploring machine learning and deep learning using FTIR, Raman, SEM, TEM, VIS–NIR–SWIR and Nile Red fluorescence imaging. Research in progress; no results are claimed.
 - [Observed vs. theoretical settling velocity](https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity): educational Python workflow using synthetic data, not experimental validation.

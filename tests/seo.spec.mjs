@@ -25,7 +25,16 @@ for (const [path, type] of [['/', 'ProfilePage'], ['/cv/', 'WebPage']]) {
     const department = schema['@graph'].find(node => node.name === 'Department of Soil, Water and Environment');
     const thesis = schema['@graph'].find(node => node['@id'] === base + '/#thesis');
     expect(supervisor.url).toBe('https://bu.ac.bd/department/SWE/profile/NjA%3D');
-    expect(supervisor.sameAs).toContain('https://orcid.org/0000-0002-6964-4061');
+    expect(supervisor.sameAs).toBeUndefined();
+    expect(supervisor.jobTitle).toBe('Associate Professor');
+    expect(person.description).toContain('master’s thesis student (2024–2026)');
+    expect(person.description).toContain(supervisor.name);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Md Mahamud Hasan.*Dr\. Ferdouse Zaman Tanu/);
+    const orcidLinks = await page.locator('a[href*="orcid.org/"]').evaluateAll(links => links.map(link => link.getAttribute('href')));
+    expect(orcidLinks.length).toBeGreaterThan(0);
+    expect([...new Set(orcidLinks)]).toEqual(['https://orcid.org/0009-0005-8158-8452']);
+    const orcidIds = JSON.stringify(schema).match(/https:\/\/orcid\.org\/[\dX-]+/g);
+    expect([...new Set(orcidIds)]).toEqual(['https://orcid.org/0009-0005-8158-8452']);
     expect(person.sameAs).not.toContain(supervisor.url);
     expect(department.url).toBe('https://bu.ac.bd/department/SWE');
     expect(thesis.author['@id']).toBe(person['@id']);
@@ -69,6 +78,8 @@ test('crawl files, verification, social image and CV are accessible', async ({ r
   const content = (await llms.text()).toLowerCase();
   expect(content).toContain(base + '/#research');
   expect(content).not.toContain(base + '/research/');
+  expect(content).toContain('master’s thesis student (2024–2026) of dr. ferdouse zaman tanu');
+  expect([...new Set(content.match(/https:\/\/orcid\.org\/[\dx-]+/g))]).toEqual(['https://orcid.org/0009-0005-8158-8452']);
   for (const keyword of ['soil & environmental science', 'soil & environmental sciences', 'soil and environmental science', 'soil and environmental sciences', 'soil, water and environment']) {
     expect(content).toContain(keyword);
   }

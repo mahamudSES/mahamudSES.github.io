@@ -12,7 +12,7 @@ const canonical = page === 'home' ? home : base + '/' + page + '/';
 const metadata = {
   home: {
     title: 'Md Mahamud Hasan | Soil & Environmental Sciences | University of Barishal',
-    description: 'Md Mahamud Hasan is a research assistant in Soil, Water and Environment at the University of Barishal, Bangladesh, studying microplastics and soil aggregate settling.',
+    description: 'Md Mahamud Hasan, University of Barishal research assistant, studied microplastic–soil aggregate settling as a thesis student of Dr. Ferdouse Zaman Tanu.',
   },
   cv: {
     title: 'Academic CV | Md Mahamud Hasan | University of Barishal',
@@ -38,7 +38,7 @@ const department = {
 };
 const supervisor = {
   '@type': 'Person', '@id': supervisorId, name: p.supervisor.name,
-  url: p.supervisor.url, sameAs: [p.supervisor.orcid],
+  url: p.supervisor.url,
   jobTitle: p.supervisor.role, affiliation: { '@id': departmentId },
 };
 const thesis = {
@@ -57,7 +57,7 @@ const person = {
   alternateName: 'mahamudSES',
   url: home,
   jobTitle: p.role,
-  description: p.name + ' is a research assistant in the ' + p.department + ' at the University of Barishal, Bangladesh. The master’s thesis on microplastic-induced soil aggregate settling was supervised by ' + p.supervisor.name + '.',
+  description: p.name + ' is a research assistant in the ' + p.department + ' at the University of Barishal, Bangladesh. He was a master’s thesis student (2024–2026) of ' + p.supervisor.name + ', Associate Professor at the University of Barishal, studying microplastic-induced soil aggregate settling.',
   affiliation: { '@id': universityId, name: p.institution },
   alumniOf: { '@id': universityId },
   mainEntityOfPage: { '@id': home + '#webpage' },
