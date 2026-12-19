@@ -40,3 +40,9 @@
 .nav-inner nav a.nav-cv{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1.5px solid var(--accent);border-radius:999px;background:transparent;color:var(--ink);font-size:13px;font-weight:700;line-height:1;transition:background-color .2s ease}
 .nav-inner nav a.nav-cv:hover,.nav-inner nav a.nav-cv:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink);text-decoration:none}
 @media(max-width:650px){.nav-inner nav a.nav-cv{justify-content:center;margin:14px 12px 2px;padding:11px 16px;border:1.5px solid var(--accent)}}
+
+/* Hero buttons: rounded, hover = soft contrast change only (no lift) */
+.button{border-radius:999px;padding:13px 22px;transition:background-color .2s ease,color .2s ease}
+.button:hover{transform:none}
+.button.primary:hover,.button.primary:focus-visible{background:color-mix(in srgb,var(--deep) 90%,#fff);border-color:color-mix(in srgb,var(--deep) 90%,#fff)}
+.button.secondary:hover,.button.secondary:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent)}
