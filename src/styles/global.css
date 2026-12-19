@@ -7,3 +7,14 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .hero-photo img{object-position:64% center;filter:none}
 @media(min-width:651px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Justify description text on homepage */
+.interest p,
+.section-head > p:not(.eyebrow),
+.feature-copy > p:not(.eyebrow):not(.muted),
+.ongoing p:not(.eyebrow),
+.project-body > p:not(.eyebrow):not(.project-note),
+.methods .method p,
+.hero-lede {
+    text-align: justify;
+}
