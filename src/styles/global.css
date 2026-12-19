@@ -46,3 +46,6 @@
 .button:hover{transform:none}
 .button.primary:hover,.button.primary:focus-visible{background:color-mix(in srgb,var(--deep) 90%,#fff);border-color:color-mix(in srgb,var(--deep) 90%,#fff)}
 .button.secondary:hover,.button.secondary:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+
+/* Centre the two hero buttons */
+.hero-actions{justify-content:center}
