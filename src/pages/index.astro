@@ -126,6 +126,28 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
 .settling-link:hover{background:color-mix(in srgb,currentColor 8%,transparent);transform:translateY(-2px);box-shadow:0 4px 12px #00000012}
 .settling-link:hover .settling-git{transform:rotate(12deg)}
 @media(prefers-reduced-motion:reduce){.settling-track,.settling-link,.settling-git{transition:none}.settling-link:hover{transform:none}}
+
+.settling-carousel .settling-track img.active {
+  animation: slideSwap 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideSwap {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settling-carousel .settling-track img.active {
+    animation: none;
+  }
+}
+
 </style>
 <script>
 const gallery=document.querySelector<HTMLElement>('.settling-carousel');
