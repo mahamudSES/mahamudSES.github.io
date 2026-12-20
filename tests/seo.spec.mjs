@@ -150,7 +150,7 @@ test('settling velocity README page: metadata, structured data and content', asy
   await expect(page.locator('.readme figure')).toHaveCount(4);
   const captions = await page.locator('.readme figcaption').allTextContents();
   captions.forEach((caption, i) => expect(caption.startsWith('Figure ' + (i + 1) + '.')).toBe(true));
-  await expect(page.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('href', settlingRepo);
+  await expect(page.getByRole('link', { name: 'Explore repository' })).toHaveAttribute('href', settlingRepo);
   for (const image of await page.locator('.readme figure img').all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
