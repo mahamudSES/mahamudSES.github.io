@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { showSettlingProject } from '../src/data/features.js';
 test('desktop home, verified content, media, theme and CV', async ({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
  await expect(page.getByRole('heading',{name:'Md Mahamud Hasan.'})).toBeVisible();
- await expect(page.getByText(/synthetic data only/i)).toBeVisible();
+ if(showSettlingProject) await expect(page.getByText(/synthetic data only/i)).toBeVisible();
  await expect(page.getByText(/publication/i)).toHaveCount(0);
  for(const image of await page.locator('main img').all()){await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);}
  await page.getByRole('button',{name:'Switch to dark theme'}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
@@ -19,7 +20,7 @@ test('mobile menu, contact and overflow',async({page})=>{
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
 
-test('settling velocity card shows a hover cue and opens its README page',async({page})=>{
+(showSettlingProject ? test : test.skip)('settling velocity card shows a hover cue and opens its README page',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
  const card=page.locator('.project-link');await card.scrollIntoViewIfNeeded();
  const border=()=>card.evaluate(el=>getComputedStyle(el).borderTopColor);
@@ -30,7 +31,7 @@ test('settling velocity card shows a hover cue and opens its README page',async(
  await expect(page).toHaveURL(/\/observed-vs-theoretical-settling-velocity\/$/);
  await expect(page.getByRole('heading',{level:1,name:'Observed vs Theoretical Settling Velocity'})).toBeVisible();
 });
-test('repository link and carousel dots inside the card keep their own behaviour',async({page})=>{
+(showSettlingProject ? test : test.skip)('repository link and carousel dots inside the card keep their own behaviour',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
  const card=page.locator('.project-link');await card.scrollIntoViewIfNeeded();
  await expect(card.locator('.settling-link')).toHaveAttribute('href','https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity');
@@ -38,4 +39,11 @@ test('repository link and carousel dots inside the card keep their own behaviour
  await expect(card.locator('.settling-dots button').nth(1)).toHaveAttribute('aria-pressed','true');
  await expect(page).toHaveURL(/\/$/);
  await expect(card.getByRole('link',{name:'Observed vs. theoretical settling velocity'})).toHaveAttribute('href','/observed-vs-theoretical-settling-velocity/');
+});
+
+(showSettlingProject ? test.skip : test)('settling velocity card is switched off and its page is not published',async({page,request})=>{
+ await page.goto('/');
+ await expect(page.locator('#projects').getByText('Observed vs. theoretical settling velocity')).toHaveCount(0);
+ await expect(page.locator('a[href*="observed-vs-theoretical-settling-velocity/"]').first()).toHaveCount(0);
+ expect((await request.get('/observed-vs-theoretical-settling-velocity/')).status()).toBe(404);
 });

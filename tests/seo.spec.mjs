@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { showSettlingProject } from '../src/data/features.js';
 
 const base = 'https://mahamudses.github.io';
 for (const [path, type] of [['/', 'ProfilePage'], ['/cv/', 'WebPage']]) {
@@ -67,7 +68,9 @@ test('crawl files, verification, social image and CV are accessible', async ({ r
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBeTruthy();
   expect(await sitemap.text()).toContain('<loc>' + base + '/cv/</loc>');
-  expect(await sitemap.text()).toContain('<loc>' + base + '/observed-vs-theoretical-settling-velocity/</loc>');
+  expect(await sitemap.text() ).toContain('<loc>' + base + '/</loc>');
+  if (showSettlingProject) expect(await sitemap.text()).toContain('<loc>' + base + '/observed-vs-theoretical-settling-velocity/</loc>');
+  else expect(await sitemap.text()).not.toContain('observed-vs-theoretical-settling-velocity');
   expect(await sitemap.text()).not.toContain('<loc>' + base + '/research/</loc>');
   const robots = await request.get('/robots.txt');
   expect(robots.ok()).toBeTruthy();
@@ -78,7 +81,8 @@ test('crawl files, verification, social image and CV are accessible', async ({ r
   expect(llms.ok()).toBeTruthy();
   const content = (await llms.text()).toLowerCase();
   expect(content).toContain(base + '/#research');
-  expect(content).toContain(base + '/observed-vs-theoretical-settling-velocity/');
+  if (showSettlingProject) expect(content).toContain(base + '/observed-vs-theoretical-settling-velocity/');
+  else expect(content).not.toContain(base + '/observed-vs-theoretical-settling-velocity/');
   expect(content).not.toContain(base + '/research/');
   expect(content).toContain('master’s thesis student (2024–2026) of dr. ferdouse zaman tanu');
   expect([...new Set(content.match(/https:\/\/orcid\.org\/[\dx-]+/g))]).toEqual(['https://orcid.org/0009-0005-8158-8452']);
@@ -111,7 +115,7 @@ test.describe('static research content', () => {
 
 const settlingPath = '/observed-vs-theoretical-settling-velocity/';
 const settlingRepo = 'https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity';
-test('settling velocity README page: metadata, structured data and content', async ({ page }) => {
+(showSettlingProject ? test : test.skip)('settling velocity README page: metadata, structured data and content', async ({ page }) => {
   await page.goto(settlingPath);
   await expect(page).toHaveTitle('Observed vs Theoretical Settling Velocity | Md Mahamud Hasan');
   await expect(page.locator('title')).toHaveCount(1);

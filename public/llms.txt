@@ -7,7 +7,6 @@
 - [Research section](https://mahamudses.github.io/#research): thesis supervision, microplastic–soil aggregate settling and ongoing AI-based microplastic classification.
 - [Academic CV](https://mahamudses.github.io/cv/): Education, academic projects, research experience, laboratory techniques and computing skills.
 - [Download CV](https://mahamudses.github.io/cv.pdf): Public PDF version.
-- [Observed vs. theoretical settling velocity](https://mahamudses.github.io/observed-vs-theoretical-settling-velocity/): README of an educational Python workflow comparing synthetic observed velocities with Stokes-law calculations; includes method, formulas, figures and scientific limitations. All data are synthetic.
 
 ## Academic background
 - Master of Science (Thesis) in Soil & Environmental Sciences, University of Barishal, 2024–2026.
@@ -20,7 +19,7 @@
 - Thesis supervisor: [Dr. Ferdouse Zaman Tanu](https://bu.ac.bd/department/SWE/profile/NjA%3D), Associate Professor in the [Department of Soil, Water and Environment](https://bu.ac.bd/department/SWE), University of Barishal. The supervision is stated in Md Mahamud Hasan’s portfolio and CV; the faculty profile identifies the supervisor.
 - Research interests: microplastic effects on soil aggregation, organic carbon and organic matter; soil particle transport and deposition; sediment transport modelling; environmental prediction and machine learning.
 - Ongoing research: multimodal microplastic classification, exploring machine learning and deep learning using FTIR, Raman, SEM, TEM, VIS–NIR–SWIR and Nile Red fluorescence imaging. Research in progress; no results are claimed.
-- [Observed vs. theoretical settling velocity](https://mahamudses.github.io/observed-vs-theoretical-settling-velocity/): educational Python workflow using synthetic data, not experimental validation. Source: [GitHub repository](https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity).
+- [Observed vs. theoretical settling velocity](https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity): educational Python workflow using synthetic data, not experimental validation.
 - [ML-project](https://github.com/mahamudSES/ML-project): machine learning repository.
 
 ## Academic identity

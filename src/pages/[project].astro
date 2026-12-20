@@ -1,8 +1,12 @@
 ---
 import '../styles/global.css';
+import { showSettlingProject } from '../data/features.js';
 import SEO from '../components/SEO.astro';
 import readmeFull from '../data/observed-vs-theoretical-readme.html?raw';
 import { settlingProject as project } from '../data/observed-vs-theoretical';
+export function getStaticPaths() {
+  return showSettlingProject ? [{ params: { project: project.slug } }] : [];
+}
 const h1Match = readmeFull.match(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/);
 const h1Html = h1Match ? h1Match[0].trim() : '';
 const readme = h1Match ? readmeFull.slice(h1Match[0].length) : readmeFull;
