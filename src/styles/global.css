@@ -49,3 +49,15 @@
 
 /* Centre the two hero buttons */
 .hero-actions{justify-content:center}
+
+/* Settling-velocity project card: whole card opens its README page, with a clear hover cue */
+.project-link{cursor:pointer;transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.project-title-link{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0 1px;transition:background-size .25s ease}
+.project-title-link::after{content:' →';content:' →' / '';opacity:0;transition:opacity .2s ease}
+.project-title-link:focus-visible{background-size:100% 1px}
+.project-title-link:focus-visible::after{opacity:1}
+@media(hover:hover){
+.project-link:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--white));box-shadow:0 0 0 1px var(--accent)}
+.project-link:hover .project-title-link{background-size:100% 1px}
+.project-link:hover .project-title-link::after{opacity:1}
+}

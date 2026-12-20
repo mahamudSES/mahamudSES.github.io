@@ -1,0 +1,60 @@
+<h1 id="observed-vs-theoretical-settling-velocity">Observed vs Theoretical Settling Velocity</h1>
+<p class="lede"><a class="badge-link" href="https://colab.research.google.com/github/mahamudSES/observed-vs-theoretical-settling-velocity/blob/main/observed_vs_theoretical.ipynb" target="_blank" rel="noopener noreferrer"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" width="117" height="20"></a>
+A reproducible educational workflow for comparing observed velocities against Stokes-law calculations using Python.</p>
+<p class="notice"><strong>All observations and treatment densities are synthetic. No original research measurements are included.</strong> Treatment labels are illustrative; the generator imposes no treatment or water effect.</p>
+<h2 id="quick-start">Quick start</h2>
+<pre tabindex="0"><code class="language-bash">python -m pip install -r requirements.txt
+jupyter notebook observed_vs_theoretical.ipynb
+</code></pre>
+<p>Run all cells from the repository root. Alternatively, open the notebook in Google Colab and run all cells; the first code cell creates the demo CSV if absent. No Google Drive mount is required.</p>
+<h2 id="input-data">Input data</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WATERSHED</td>
+<td>FRESHWATER or SEAWATER</td>
+</tr>
+<tr>
+<td>Treatment</td>
+<td>CONTROL, PET1, PVC1 or PVC2</td>
+</tr>
+<tr>
+<td>Size range</td>
+<td>297–595 µm, 595–1190 µm, or &gt;1190 µm</td>
+</tr>
+<tr>
+<td>Feret (µm)</td>
+<td>Illustrative diameter</td>
+</tr>
+<tr>
+<td>Velocity (µm/s)</td>
+<td>Synthetic observed velocity</td>
+</tr>
+</tbody>
+</table></div>
+<p>480 observations: 2 waters × 4 treatments × 3 size classes × 20 observations. Regenerate with <code>python generate_dummy_data.py</code> (overwrites demo CSV). For your own data, change the input path and treatment densities in the setup cell. Update category lists in plotting cells if needed.</p>
+<h2 id="method">Method</h2>
+<p><strong>Stokes' Law:</strong></p>
+<div class="math-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mi>g</mi><msup><mi>d</mi><mn>2</mn></msup><mo stretchy="false">(</mo><msub><mi>ρ</mi><mi>p</mi></msub><mo>−</mo><msub><mi>ρ</mi><mi>f</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mn>18</mn><mi>μ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">v_s = \frac{gd^2(\rho_p-\rho_f)}{18\mu}</annotation></semantics></math></span></div>
+<p>The calculated settling velocity is expressed in m/s using SI units. Multiply by 86400 for m/day. Observed µm/s values are multiplied by 0.0864.</p>
+<p><strong>Absolute percentage deviation:</strong></p>
+<div class="math-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Absolute percentage deviation (</mtext><mi mathvariant="normal">%</mi><mtext>)</mtext><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>v</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>−</mo><msub><mi>v</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><msub><mi>v</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\text{Absolute percentage deviation (}\char37\text{)}=\frac{|v_{\mathrm{cal}}-v_{\mathrm{obs}}|}{v_{\mathrm{obs}}}\times100</annotation></semantics></math></span></div>
+<p><strong>Individual ratio:</strong></p>
+<div class="math-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>v</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow><mo separator="true">,</mo><mi>i</mi></mrow></msub><msub><mi>v</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow><mo separator="true">,</mo><mi>i</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">R_i=\frac{v_{\mathrm{cal},i}}{v_{\mathrm{obs},i}}</annotation></semantics></math></span></div>
+<p>The D50 ratio is calculated at median diameter and divided by median observed velocity; it is not the mean individual ratio. A ratio &gt;1 indicates overestimation; &lt;1 indicates underestimation.</p>
+<h2 id="example-outputs">Example outputs</h2>
+<figure id="figure-1"><img src="/images/observed-vs-theoretical/feret_stokes.png" alt="Feret diameter vs settling velocity" width="5338" height="2040" loading="lazy" decoding="async"><figcaption>Figure 1. Relationship between Feret diameter and settling velocity in (A) freshwater and (B) seawater. Points represent synthetic observations, solid lines represent fitted linear trends, and dashed lines represent Stokes' law predictions. Both axes are logarithmically scaled.</figcaption></figure>
+<figure id="figure-2"><img src="/images/observed-vs-theoretical/exp_vs_theo_by_size_range.png" alt="Observed versus calculated" width="5833" height="2867" loading="lazy" decoding="async"><figcaption>Figure 2. Comparison of synthetic observed and Stokes-predicted settling velocities across particle size classes and treatments in freshwater and seawater. The dashed line represents the 1:1 relationship.</figcaption></figure>
+<figure id="figure-3"><img src="/images/observed-vs-theoretical/Normal_OF_Heatmap.png" alt="Mean individual ratio" width="7092" height="2670" loading="lazy" decoding="async"><figcaption>Figure 3. Heatmap of mean individual velocity ratios (calculated/observed) across particle size classes and treatments in freshwater and seawater.</figcaption></figure>
+<figure id="figure-4"><img src="/images/observed-vs-theoretical/D50_OF_Heatmap.png" alt="Median-based ratio" width="7092" height="2670" loading="lazy" decoding="async"><figcaption>Figure 4. Heatmap of median-based velocity ratios, calculated using the Stokes-predicted velocity at the median Feret diameter (D50) divided by the median synthetic observed velocity.</figcaption></figure>
+<p>Three Excel summary tables and four graphical outputs are exported to <code>outputs/</code>. The Feret diameter-based visualization and both heatmaps are available in PNG and SVG formats.</p>
+<h2 id="scientific-limitations">Scientific limitations</h2>
+<p>Stokes law assumes creeping flow and an isolated rigid sphere. Feret diameter is only a proxy; aggregate shape, effective density and drag may differ. These sizes may violate the low-Reynolds-number assumption. This notebook is a visualization and comparison example, not validation of Stokes law or evidence of terminal settling conditions. Synthetic values must not be interpreted as experimental findings.</p>
+<h2 id="reuse">Reuse</h2>
+<p>Replace the synthetic CSV and illustrative densities with your own documented inputs. Check units, model applicability and assumptions before interpreting results. No license has been selected yet; the repository owner should choose one before inviting reuse.</p>

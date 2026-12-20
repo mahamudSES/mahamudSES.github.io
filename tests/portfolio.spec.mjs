@@ -18,3 +18,24 @@ test('mobile menu, contact and overflow',async({page})=>{
  await expect(page.getByRole('heading',{name:"Let's connect."})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
+
+test('settling velocity card shows a hover cue and opens its README page',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
+ const card=page.locator('.project-link');await card.scrollIntoViewIfNeeded();
+ const border=()=>card.evaluate(el=>getComputedStyle(el).borderTopColor);
+ const before=await border();
+ await card.locator('.project-note').hover();
+ await expect.poll(border).not.toBe(before);
+ await card.locator('.project-note').click();
+ await expect(page).toHaveURL(/\/observed-vs-theoretical-settling-velocity\/$/);
+ await expect(page.getByRole('heading',{level:1,name:'Observed vs Theoretical Settling Velocity'})).toBeVisible();
+});
+test('repository link and carousel dots inside the card keep their own behaviour',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
+ const card=page.locator('.project-link');await card.scrollIntoViewIfNeeded();
+ await expect(card.locator('.settling-link')).toHaveAttribute('href','https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity');
+ await card.locator('.settling-dots button').nth(1).click();
+ await expect(card.locator('.settling-dots button').nth(1)).toHaveAttribute('aria-pressed','true');
+ await expect(page).toHaveURL(/\/$/);
+ await expect(card.getByRole('link',{name:'Observed vs. theoretical settling velocity'})).toHaveAttribute('href','/observed-vs-theoretical-settling-velocity/');
+});

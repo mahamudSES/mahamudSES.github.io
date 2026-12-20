@@ -1,14 +1,16 @@
 ---
 import { profile as p } from '../data/profile';
+import { settlingProject as sp } from '../data/observed-vs-theoretical';
 
 interface Props {
-  page?: 'home' | 'cv';
+  page?: 'home' | 'cv' | 'settling';
 }
 
 const { page = 'home' } = Astro.props;
 const base = 'https://mahamudses.github.io';
 const home = base + '/';
-const canonical = page === 'home' ? home : base + '/' + page + '/';
+const paths = { home: '', cv: 'cv/', settling: sp.slug + '/' };
+const canonical = base + '/' + paths[page];
 const metadata = {
   home: {
     title: 'Md Mahamud Hasan | Soil & Environmental Sciences | University of Barishal',
@@ -17,6 +19,10 @@ const metadata = {
   cv: {
     title: 'Academic CV | Md Mahamud Hasan | University of Barishal',
     description: 'Academic CV of Md Mahamud Hasan, University of Barishal: soil and environmental sciences, microplastics research and thesis supervision by Dr. Ferdouse Zaman Tanu.',
+  },
+  settling: {
+    title: sp.title + ' | Md Mahamud Hasan',
+    description: 'Educational Python workflow comparing synthetic observed velocities with Stokes-law calculations: method, figures and limitations. All data are synthetic.',
   },
 };
 const { title, description } = metadata[page];
@@ -83,6 +89,9 @@ const website = {
   inLanguage: 'en',
   publisher: { '@id': personId },
 };
+const isSettling = page === 'settling';
+const softwareId = canonical + '#software';
+const breadcrumbId = canonical + '#breadcrumb';
 const pageData = {
   '@type': page === 'home' ? 'ProfilePage' : 'WebPage',
   '@id': canonical + '#webpage',
@@ -91,11 +100,58 @@ const pageData = {
   description,
   inLanguage: 'en',
   isPartOf: { '@id': websiteId },
-  mainEntity: { '@id': personId },
-  about: [{ '@id': personId }, { '@id': thesisId }],
-  mentions: [{ '@id': departmentId }, { '@id': supervisorId }],
+  ...(isSettling
+    ? {
+        mainEntity: { '@id': softwareId },
+        about: [{ '@id': softwareId }],
+        author: { '@id': personId },
+        mentions: [{ '@id': personId }],
+        breadcrumb: { '@id': breadcrumbId },
+      }
+    : {
+        mainEntity: { '@id': personId },
+        about: [{ '@id': personId }, { '@id': thesisId }],
+        mentions: [{ '@id': departmentId }, { '@id': supervisorId }],
+      }),
 };
-const schema = { '@context': 'https://schema.org', '@graph': [person, website, pageData, university, department, supervisor, thesis] };
+// Only the settling-velocity page describes the repository; the licence is left out because the README says none has been chosen.
+const software = {
+  '@type': 'SoftwareSourceCode',
+  '@id': softwareId,
+  name: sp.title,
+  description: sp.summary + ' ' + sp.notice,
+  url: canonical,
+  codeRepository: sp.repo,
+  programmingLanguage: 'Python',
+  runtimePlatform: 'Jupyter Notebook',
+  author: { '@id': personId },
+  keywords: [...sp.keywords],
+  inLanguage: 'en',
+  isPartOf: { '@id': websiteId },
+  about: [{ '@type': 'Thing', name: 'Stokes’ law', sameAs: 'https://en.wikipedia.org/wiki/Stokes%27_law' }],
+  image: sp.figures.map(f => ({
+    '@type': 'ImageObject',
+    contentUrl: base + f.url,
+    url: base + f.url,
+    name: f.alt,
+    caption: f.caption,
+    width: f.width,
+    height: f.height,
+    creator: { '@id': personId },
+  })),
+};
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  '@id': breadcrumbId,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Md Mahamud Hasan — Academic Portfolio', item: home },
+    { '@type': 'ListItem', position: 2, name: sp.title, item: canonical },
+  ],
+};
+const graph = isSettling
+  ? [person, website, pageData, university, department, software, breadcrumb]
+  : [person, website, pageData, university, department, supervisor, thesis];
+const schema = { '@context': 'https://schema.org', '@graph': graph };
 // Prevent literal closing-tag sequences from breaking the JSON-LD script.
 const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c');
 ---
@@ -104,7 +160,7 @@ const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c');
 <meta name="author" content={p.name} />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="canonical" href={canonical} />
-<meta property="og:type" content={page === 'home' ? 'profile' : 'website'} />
+<meta property="og:type" content={page === 'home' ? 'profile' : isSettling ? 'article' : 'website'} />
 <meta property="og:site_name" content="Md Mahamud Hasan — Academic Portfolio" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
