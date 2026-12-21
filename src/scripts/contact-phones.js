@@ -62,6 +62,25 @@ if (root) {
     if (card.target) { link.target = card.target; link.rel = card.rel; }
     link.textContent = cta.textContent.trim();
     cta.replaceWith(link);
+    if (card.dataset.profile === 'email') {
+      const address = card.href.replace(/^mailto:/i, '').split('?')[0];
+      const gmail = document.createElement('a');
+      gmail.className = 'phone-cta';
+      gmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address);
+      gmail.target = '_blank';
+      gmail.rel = 'noopener noreferrer';
+      gmail.textContent = 'Compose in Gmail';
+      link.after(gmail);
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'phone-cta';
+      copy.textContent = 'Copy email address';
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(address); copy.textContent = 'Email copied'; }
+        catch { copy.textContent = address; }
+      });
+      gmail.after(copy);
+    }
     dialog.style.setProperty('--phone-accent', card.style.getPropertyValue('--phone-accent'));
     dialog.setAttribute('aria-label', card.dataset.profile + ' preview');
     dialogBody.replaceChildren(preview);
@@ -76,7 +95,7 @@ if (root) {
     card.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') loadSnapshot(); });
     card.addEventListener('focus', loadSnapshot);
     card.addEventListener('click', event => {
-      if ((touchMode.matches || touched) && typeof dialog.showModal === 'function' && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      if ((card.dataset.profile === 'email' || touchMode.matches || touched) && typeof dialog.showModal === 'function' && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
         event.preventDefault();
         openPreview(card);
       }
