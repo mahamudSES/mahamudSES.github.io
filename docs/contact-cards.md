@@ -1,6 +1,6 @@
 # Contact cards
 
-The homepage contact section uses five custom phone cards. On a desktop the card reveals its profile on hover or keyboard focus; clicking opens its destination. On touch screens the row can scroll horizontally and tapping a card opens a preview dialog with a direct link. Email uses the existing university address and opens the visitor's email composer, not a server-side sending form.
+The homepage contact section uses five custom phone cards. On a desktop the card reveals its profile on hover or keyboard focus; clicking opens its destination. On touch screens the row can scroll horizontally and tapping a card reveals the preview within that same phone; tapping the preview body again closes it and tapping another phone closes the previous one. Profile links are independent actions. Email retains the desktop dialog and has inline compose, Gmail and clipboard actions on touch screens. Email uses the existing university address, not a server-side sending form.
 
 ## Public data
 

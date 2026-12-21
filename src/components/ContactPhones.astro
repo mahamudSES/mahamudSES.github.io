@@ -21,15 +21,14 @@ const cards = [
   <p class="phones-touch-hint">Swipe to explore · Tap a card to preview</p>
   <div class="phone-row" aria-label="Contact profiles">
     {cards.map(card=>(
-      <a class="connect-phone" data-profile={card.key} href={card.url}
-        target={card.key==='email'?undefined:'_blank'} rel={card.key==='email'?undefined:'me noopener noreferrer'}
-        aria-label={card.action} style={`--phone-accent:${card.accent}`}>
+      <div class="connect-phone" data-profile={card.key} style={`--phone-accent:${card.accent}`}>
+        <a class="phone-trigger" href={card.url} target={card.key==='email'?undefined:'_blank'} rel={card.key==='email'?undefined:'me noopener noreferrer'} aria-label={card.action}></a>
         <span class="phone-shell">
           <span class="phone-front">
             <svg viewBox={icons[card.label].viewBox} width="34" height="34" aria-hidden="true" focusable="false" set:html={icons[card.label].body} />
             <span class="phone-label">{card.label}</span>
           </span>
-          <span class="phone-preview" aria-hidden="true">
+          <span class="phone-preview" inert aria-hidden="true">
             <span class="phone-top">
               <svg viewBox={icons[card.label].viewBox} width="15" height="15" aria-hidden="true" focusable="false" set:html={icons[card.label].body} />
               {card.label}
@@ -40,10 +39,13 @@ const cards = [
             <span class="phone-detail" data-detail>{card.detail}</span>
             <span class="phone-stats" data-stats hidden></span>
             <span class="phone-source" data-source>{card.source}</span>
-            <span class="phone-cta">{card.action} <span aria-hidden="true">↗</span></span>
+            <span class="phone-actions">
+              <a class="phone-cta" href={card.url} target={card.key==='email'?undefined:'_blank'} rel={card.key==='email'?undefined:'me noopener noreferrer'}>{card.action} <span aria-hidden="true">↗</span></a>
+              {card.key==='email' && <><a class="phone-cta phone-email-extra" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(p.email)}`} target="_blank" rel="noopener noreferrer">Compose in Gmail</a><button type="button" class="phone-cta phone-email-extra" data-copy-email={p.email}>Copy email address</button></>}
+            </span>
           </span>
         </span>
-      </a>
+      </div>
     ))}
   </div>
   <dialog class="phone-dialog" aria-label="Contact profile preview">

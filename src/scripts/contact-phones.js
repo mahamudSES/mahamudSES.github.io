@@ -5,6 +5,7 @@ if (root) {
   const dialogBody = root.querySelector('.phone-dialog-body');
   const close = root.querySelector('.phone-dialog-close');
   let activeCard = null;
+  let inlineCard = null;
   let snapshotPromise;
   const touchMode = matchMedia('(hover:none), (pointer:coarse)');
   const text = (el, value) => { if (typeof value === 'string' && value.trim()) el.textContent = value; };
@@ -51,63 +52,106 @@ if (root) {
     return snapshotPromise;
   }
 
-  function openPreview(card) {
+  function setInline(card) {
+    const next = inlineCard === card ? null : card;
+    if (inlineCard) {
+      inlineCard.classList.remove('is-inline-open');
+      const oldPreview = inlineCard.querySelector('.phone-preview');
+      oldPreview.inert = true;
+      oldPreview.setAttribute('aria-hidden', 'true');
+      inlineCard.querySelector('.phone-trigger').setAttribute('aria-expanded', 'false');
+    }
+    inlineCard = next;
+    if (inlineCard) {
+      inlineCard.classList.add('is-inline-open');
+      const preview = inlineCard.querySelector('.phone-preview');
+      preview.inert = false;
+      preview.removeAttribute('aria-hidden');
+      preview.scrollTop = 0;
+      inlineCard.querySelector('.phone-trigger').setAttribute('aria-expanded', 'true');
+      loadSnapshot();
+    }
+  }
+
+  // Desktop email retains the existing dialog and its three actions.
+  function openEmailDialog(card) {
     activeCard = card;
     const preview = card.querySelector('.phone-preview').cloneNode(true);
+    preview.inert = false;
     preview.removeAttribute('aria-hidden');
-    const cta = preview.querySelector('.phone-cta');
-    const link = document.createElement('a');
-    link.className = cta.className;
-    link.href = card.href;
-    if (card.target) { link.target = card.target; link.rel = card.rel; }
-    link.textContent = cta.textContent.trim();
-    cta.replaceWith(link);
-    if (card.dataset.profile === 'email') {
-      const address = card.href.replace(/^mailto:/i, '').split('?')[0];
-      const gmail = document.createElement('a');
-      gmail.className = 'phone-cta';
-      gmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address);
-      gmail.target = '_blank';
-      gmail.rel = 'noopener noreferrer';
-      gmail.textContent = 'Compose in Gmail';
-      link.after(gmail);
-      const copy = document.createElement('button');
-      copy.type = 'button';
-      copy.className = 'phone-cta';
-      copy.textContent = 'Copy email address';
-      copy.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(address); copy.textContent = 'Email copied'; }
-        catch { copy.textContent = address; }
-      });
-      gmail.after(copy);
-    }
     dialog.style.setProperty('--phone-accent', card.style.getPropertyValue('--phone-accent'));
-    dialog.setAttribute('aria-label', card.dataset.profile + ' preview');
+    dialog.setAttribute('aria-label', 'email preview');
     dialogBody.replaceChildren(preview);
     dialog.showModal();
     close.focus();
     loadSnapshot();
   }
 
-  for (const card of cards) {
-    let touched = false;
-    card.addEventListener('pointerdown', event => { touched = event.pointerType === 'touch'; });
-    card.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') loadSnapshot(); });
-    card.addEventListener('focus', loadSnapshot);
-    card.addEventListener('click', event => {
-      if ((card.dataset.profile === 'email' || touchMode.matches || touched) && typeof dialog.showModal === 'function' && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-        event.preventDefault();
-        openPreview(card);
-      }
-      touched = false;
+  function updateMode(touch) {
+    root.classList.toggle('is-touch', touch);
+    if (!touch && inlineCard) setInline(inlineCard);
+    cards.forEach(card => {
+      const trigger = card.querySelector('.phone-trigger');
+      if (touch) trigger.setAttribute('aria-expanded', String(card === inlineCard));
+      else trigger.removeAttribute('aria-expanded');
     });
   }
+  updateMode(touchMode.matches);
+  touchMode.addEventListener('change', () => updateMode(touchMode.matches));
+
+  for (const card of cards) {
+    const trigger = card.querySelector('.phone-trigger');
+    card.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch') updateMode(true);
+    });
+    card.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && !touchMode.matches) updateMode(false);
+      if (event.pointerType !== 'touch') loadSnapshot();
+    });
+    trigger.addEventListener('focus', loadSnapshot);
+    trigger.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (root.classList.contains('is-touch')) {
+        event.preventDefault();
+        setInline(card);
+      } else if (card.dataset.profile === 'email' && typeof dialog.showModal === 'function') {
+        event.preventDefault();
+        openEmailDialog(card);
+      }
+    });
+    // Preview body toggles closed; actual links and copy button remain independent.
+    card.querySelector('.phone-preview').addEventListener('click', event => {
+      if (inlineCard === card && !event.target.closest('a,button')) {
+        setInline(card);
+        trigger.focus({preventScroll:true});
+      }
+    });
+  }
+
+  root.addEventListener('click', async event => {
+    const copy = event.target.closest('[data-copy-email]');
+    if (!copy) return;
+    const address = copy.dataset.copyEmail;
+    try {
+      await navigator.clipboard.writeText(address);
+      copy.textContent = 'Email copied';
+    } catch {
+      copy.textContent = address;
+    }
+  });
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && inlineCard) {
+      const trigger = inlineCard.querySelector('.phone-trigger');
+      setInline(inlineCard);
+      trigger.focus({preventScroll:true});
+    }
+  });
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
     const previous = activeCard;
     activeCard = null;
     dialogBody.replaceChildren();
-    previous?.focus({preventScroll:true});
+    previous?.querySelector('.phone-trigger').focus({preventScroll:true});
   });
 }
