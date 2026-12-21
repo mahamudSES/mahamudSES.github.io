@@ -10,6 +10,7 @@
 if(window.parent!==window)document.body.dataset.embedded='';
 const status=document.querySelector('#diagnostic');
 function report(state){
+  if(document.body.dataset.badgeState===state)return;
   document.body.dataset.badgeState=state;
   status.textContent=state;
   if(window.parent!==window)window.parent.postMessage({kind:'linkedin-badge-experiment',state},'*');
