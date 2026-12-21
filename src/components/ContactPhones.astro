@@ -39,6 +39,7 @@ const cards = [
             <span class="phone-detail" data-detail>{card.detail}</span>
             <span class="phone-stats" data-stats hidden></span>
             <span class="phone-source" data-source>{card.source}</span>
+            {card.key==='linkedin' && <span class="linkedin-badge-stage" hidden aria-hidden="true"></span>}
             <span class="phone-actions">
               <a class="phone-cta" href={card.url} target={card.key==='email'?undefined:'_blank'} rel={card.key==='email'?undefined:'me noopener noreferrer'}>{card.action} <span aria-hidden="true">↗</span></a>
               {card.key==='email' && <><a class="phone-cta phone-email-extra" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(p.email)}`} target="_blank" rel="noopener noreferrer">Compose in Gmail</a><button type="button" class="phone-cta phone-email-extra" data-copy-email={p.email}>Copy email address</button></>}
@@ -55,4 +56,5 @@ const cards = [
 </div>
 <script>
   import '../scripts/contact-phones.js';
+  import '../scripts/linkedin-badge-experiment.js';
 </script>

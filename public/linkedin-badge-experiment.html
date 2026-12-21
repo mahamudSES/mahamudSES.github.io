@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>LinkedIn official badge experiment</title>
+<style>html,body{margin:0;padding:0;background:transparent;font-family:Arial,sans-serif}body{min-height:100vh;display:flex;align-items:center;justify-content:center}.badge-base{max-width:none}#diagnostic{position:fixed;bottom:0;left:0;font-size:10px;color:#555;background:#fff;padding:2px}body[data-embedded] #diagnostic{display:none}</style></head>
+<body>
+<div id="official-badge" class="badge-base LI-profile-badge" data-locale="en_US" data-size="medium" data-theme="light" data-type="VERTICAL" data-vanity="mdmahamudhasan" data-version="v1">
+<a class="badge-base__link LI-simple-link" href="https://www.linkedin.com/in/mdmahamudhasan?trk=profile-badge">Md Mahamud Hasan</a>
+</div>
+<div id="diagnostic" role="status">Waiting for official badge</div>
+<script>
+if(window.parent!==window)document.body.dataset.embedded='';
+const status=document.querySelector('#diagnostic');
+function report(state){
+  document.body.dataset.badgeState=state;
+  status.textContent=state;
+  if(window.parent!==window)window.parent.postMessage({kind:'linkedin-badge-experiment',state},'*');
+}
+function inspect(){
+  const badge=document.body;
+  if(!badge)return;
+  // Only an actual loaded LinkedIn badge photo can replace the static preview.
+  const image=[...badge.querySelectorAll('img')].find(img=>img.complete&&img.naturalWidth>20&&img.naturalHeight>20&&/(profile-displayphoto|profile-framedphoto|profile-photo)/i.test(img.currentSrc||img.src));
+  if(image){report('avatar-rendered');return;}
+  // A nested third-party frame is not proof of a displayed photo.
+  if(badge.querySelector('iframe'))report('nested-frame-unverified');
+}
+const observer=new MutationObserver(inspect);
+observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+document.addEventListener('load',inspect,true);
+const script=document.createElement('script');
+script.src='https://platform.linkedin.com/badges/js/profile.js';
+script.async=true;
+script.onload=()=>{report('script-loaded');inspect();};
+script.onerror=()=>report('script-error');
+document.head.append(script);
+setTimeout(()=>{inspect();if(document.body.dataset.badgeState!=='avatar-rendered')report('fallback-timeout');},15000);
+</script></body></html>

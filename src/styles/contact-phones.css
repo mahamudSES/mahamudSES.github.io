@@ -77,3 +77,15 @@
 .connect-phone.is-inline-open .phone-cta:focus-visible{outline-offset:-2px}
 .connect-phone.is-inline-open .phone-shell::before,.connect-phone.is-inline-open .phone-shell::after{z-index:5}
 .connect-phone.is-inline-open .phone-preview{touch-action:pan-x pan-y}
+
+/* Experimental only. Scale the complete badge without extracting any profile data. */
+.linkedin-badge-stage[hidden]{display:none}
+.linkedin-badge-stage{position:absolute;inset:24px 7px 46px;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.linkedin-badge-stage iframe{position:absolute;left:50%;top:50%;width:300px;height:420px;border:0;transform:translate(-50%,-50%) scale(var(--badge-scale, .4));transform-origin:center;pointer-events:none;visibility:hidden}
+.connect-phone.linkedin-badge-ready .linkedin-badge-stage iframe{visibility:visible}
+.connect-phone.linkedin-badge-ready .phone-avatar,
+.connect-phone.linkedin-badge-ready .phone-name,
+.connect-phone.linkedin-badge-ready .phone-handle,
+.connect-phone.linkedin-badge-ready .phone-detail,
+.connect-phone.linkedin-badge-ready .phone-source{visibility:hidden}
+.connect-phone.linkedin-badge-ready .phone-top,.connect-phone.linkedin-badge-ready .phone-actions{position:relative;z-index:1}

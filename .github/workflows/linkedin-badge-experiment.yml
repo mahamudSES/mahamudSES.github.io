@@ -1,0 +1,27 @@
+name: LinkedIn badge isolated browser experiment
+on:
+  push:
+    branches: ['experiment/linkedin-public-badge']
+permissions:
+  contents: read
+jobs:
+  browser-experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/linkedin-badge.experiment.spec.mjs --workers=4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linkedin-badge-screenshots-and-results
+          path: |
+            badge-evidence/
+            test-results/
+          if-no-files-found: warn
