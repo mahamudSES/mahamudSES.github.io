@@ -4,6 +4,7 @@ import '../styles/global.css';
 import { profile as p } from '../data/profile';
 import SEO from '../components/SEO.astro';
 import SocialButtons from '../components/SocialButtons.astro';
+import ContactPhones from '../components/ContactPhones.astro';
 const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projects'},{label:'About',href:'#about'},{label:'Contact',href:'#contact'}];
 ---
 <!doctype html>
@@ -80,7 +81,7 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
         <div class="skills reveal"><h3>Technical toolkit</h3><div class="skill-grid">{p.skills.map(s=><div><h4>{s.label}</h4><div class="tags">{s.tools.map(t=><span>{t}</span>)}</div></div>)}</div></div>
       </div>
     </section>
-    <section id="contact" class="contact section"><div class="shell contact-inner"><div><p class="eyebrow">Get in touch</p><h2>Let's connect.</h2><p>For research discussions, collaborations and professional connections.</p></div><div class="contact-links">{p.links.map(l=><a href={l.url} target="_blank" rel={l.url.startsWith("https://") ? "me noopener noreferrer" : "noopener noreferrer"}>{l.label}<span aria-hidden="true">→</span></a>)}</div></div></section>
+    <section id="contact" class="contact section"><div class="shell contact-inner"><div><p class="eyebrow">Get in touch</p><h2>Let's connect.</h2><p>For research discussions, collaborations and professional connections.</p></div><ContactPhones /></div></section>
   </main>
   <footer class="shell footer"><span>© {new Date().getFullYear()} Md Mahamud Hasan</span><a href="#main">Back to top ↑</a></footer>
   <script>

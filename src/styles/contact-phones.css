@@ -1,0 +1,55 @@
+/* Only the footer contact section uses this layout. */
+#contact .contact-inner{grid-template-columns:minmax(0,1fr);gap:30px}
+#contact .contact-inner>div:first-child{max-width:650px}
+.connect-phones{min-width:0;--phone-surface:var(--white);--phone-ink:var(--ink);--phone-muted:var(--muted)}
+.phone-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,24px);max-width:1020px;margin:0 auto;padding:8px 5px 15px}
+.connect-phone{position:relative;display:block;min-width:0;aspect-ratio:9/16;border-radius:clamp(17px,2vw,28px);padding:5px;background:#14291f;border:1px solid #91ad9999;box-shadow:0 5px 13px #0b191d30;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;isolation:isolate}
+.phone-shell{display:block;position:absolute;inset:5px;border-radius:inherit;overflow:hidden;border:1px solid #9aafa44a;background:linear-gradient(155deg,#ffffff0d,#ffffff02);color:#f6f3eb}
+.phone-shell::before,.phone-shell::after{content:'';position:absolute;z-index:2;background:#a4b4aa99;border-radius:99px;pointer-events:none}
+.phone-shell::before{height:4px;width:28%;top:9px;left:36%}
+.phone-shell::after{height:3px;width:32%;bottom:8px;left:34%}
+.phone-front,.phone-preview{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .24s ease,transform .28s ease}
+.phone-front{gap:14px;padding:10px}
+.phone-front svg{width:clamp(26px,3.3vw,42px);height:auto;max-height:42px;color:var(--phone-accent);filter:drop-shadow(0 2px 7px #0003)}
+.phone-label{font-size:clamp(11px,1.25vw,15px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.phone-preview{justify-content:space-between;gap:5px;padding:24px 9px 18px;color:var(--phone-ink);background:linear-gradient(168deg,color-mix(in srgb,var(--phone-accent) 20%,var(--phone-surface)),var(--phone-surface) 31%);opacity:0;transform:translateY(8px);pointer-events:none}
+.phone-top{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:700;line-height:1.15}
+.phone-top svg{flex:none;color:var(--phone-ink)}
+.phone-avatar{width:clamp(34px,4vw,49px);aspect-ratio:1;flex-shrink:0;display:grid;place-items:center;overflow:hidden;border:1px solid color-mix(in srgb,var(--phone-accent) 60%,var(--line));border-radius:50%;background:color-mix(in srgb,var(--phone-accent) 30%,var(--phone-surface));font-size:16px;line-height:1;font-weight:700;color:var(--phone-ink)}
+.phone-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.phone-name{font-weight:700;font-size:clamp(11px,1.25vw,14px);line-height:1.16;overflow-wrap:anywhere}
+.phone-handle,.phone-detail,.phone-stats{font-size:clamp(10px,1vw,12px);line-height:1.3;overflow-wrap:anywhere;max-width:100%}
+.phone-handle{color:var(--phone-muted)}
+.phone-detail,.phone-stats{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.phone-stats[hidden]{display:none}
+.phone-source{font-size:9px;color:var(--phone-muted);line-height:1.2}
+.phone-cta{width:100%;display:flex;justify-content:center;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:7px 3px;font-weight:700;font-size:10px;line-height:1.15;background:var(--phone-surface);color:var(--phone-ink)}
+.connect-phone:focus-visible{outline-offset:2px}
+@media(hover:hover) and (pointer:fine){
+  .connect-phone:hover,.connect-phone:focus-visible{transform:translateY(-5px);border-color:var(--phone-accent);box-shadow:0 8px 25px #06180c70}
+  .connect-phone:hover .phone-front,.connect-phone:focus-visible .phone-front{opacity:0;transform:translateY(-8px)}
+  .connect-phone:hover .phone-preview,.connect-phone:focus-visible .phone-preview{opacity:1;transform:none}
+}
+.connect-phone:focus-visible .phone-front{opacity:0}
+.connect-phone:focus-visible .phone-preview{opacity:1;transform:none}
+.phones-touch-hint{display:none;font-size:12px;margin-bottom:8px}
+@media(max-width:860px){
+  .phone-row{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#81978a transparent;padding-inline:5px;max-width:none}
+  .connect-phone{flex:0 0 148px;scroll-snap-align:start}
+  .phone-label{font-size:14px}
+  .phone-front svg{width:34px}
+}
+@media(hover:none),(pointer:coarse){.phones-touch-hint{display:block}.connect-phone:focus-visible .phone-front{opacity:1}.connect-phone:focus-visible .phone-preview{opacity:0}}
+@media(max-width:650px){#contact .contact-inner{gap:15px}.phone-row{padding-bottom:13px}}
+.phone-dialog{position:fixed;inset:0;margin:auto;width:min(300px,calc(100vw - 40px));max-height:calc(100dvh - 36px);overflow:auto;border:1px solid var(--line);border-radius:30px;padding:9px;background:#14291f;color:var(--phone-ink);box-shadow:0 18px 90px #0006}
+.phone-dialog::backdrop{background:#071a13b8;backdrop-filter:blur(4px)}
+.phone-dialog-body{position:relative;min-height:365px;border-radius:22px;background:var(--phone-surface);overflow:hidden}
+.phone-dialog .phone-preview{position:relative;opacity:1;transform:none;pointer-events:auto;gap:13px;padding:32px 18px 24px;min-height:365px}
+.phone-dialog .phone-avatar{width:62px;font-size:22px}
+.phone-dialog .phone-name{font-size:19px}
+.phone-dialog .phone-handle,.phone-dialog .phone-detail,.phone-dialog .phone-stats{font-size:13px}
+.phone-dialog .phone-detail{display:block;overflow:visible}
+.phone-dialog .phone-source{font-size:11px}
+.phone-dialog .phone-cta{font-size:13px;padding:13px}
+.phone-dialog-close{position:absolute;right:15px;top:15px;display:grid;place-items:center;width:36px;height:36px;z-index:3;border:1px solid var(--line);border-radius:50%;background:var(--phone-surface);color:var(--phone-ink);font-size:25px;line-height:1}
+@media(prefers-reduced-motion:reduce){.connect-phone,.phone-front,.phone-preview{transition:none}.connect-phone:hover{transform:none}}

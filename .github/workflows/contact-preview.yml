@@ -1,0 +1,36 @@
+name: Contact card preview (no deployment)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/components/ContactPhones.astro'
+      - 'src/pages/index.astro'
+      - 'src/styles/contact-phones.css'
+      - 'src/scripts/contact-phones.js'
+      - 'tests/contact-phones.spec.mjs'
+      - 'scripts/sync-social-profiles.mjs'
+      - '.github/workflows/contact-preview.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/sync-social-profiles.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-contact-preview
+          path: dist
+          if-no-files-found: warn

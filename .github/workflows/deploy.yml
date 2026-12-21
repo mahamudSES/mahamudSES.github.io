@@ -2,6 +2,8 @@ name: Deploy Astro portfolio to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +22,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/social-profiles.json
+          key: social-profiles-${{ github.run_id }}
+          restore-keys: social-profiles-
+      - run: node scripts/sync-social-profiles.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/cache/save@v4
+        with:
+          path: .cache/social-profiles.json
+          key: social-profiles-${{ github.run_id }}
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
@@ -28,6 +42,7 @@ jobs:
         with:
           path: dist
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

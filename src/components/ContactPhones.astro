@@ -1,0 +1,56 @@
+---
+import { profile as p } from '../data/profile';
+import '../styles/contact-phones.css';
+
+const icons: Record<string, { viewBox: string; body: string }> = {
+  Email: { viewBox: "0 0 24 24", body: "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/></g>" },
+  GitHub: { viewBox: "0 0 24 24", body: "<path fill=\"currentColor\" d=\"M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/>" },
+  LinkedIn: { viewBox: "0 0 256 256", body: "<path fill=\"#0a66c2\" d=\"M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4c-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.91 39.91 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186zM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009s9.851-22.014 22.008-22.016c12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97zM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453\"/>" },
+  ResearchGate: { viewBox: "0 0 24 24", body: "<path fill=\"#00CCBB\" d=\"M19.586 0q-1.226.001-2.073.565q-.846.565-1.213 1.68a3 3 0 0 0-.112.437a8 8 0 0 0-.078.53a9 9 0 0 0-.05.727q-.014.423-.013 1.016a31.121 31.123 0 0 0 .014 1.017a9 9 0 0 0 .05.727a8 8 0 0 0 .077.53h-.005a3 3 0 0 0 .113.438q.368 1.114 1.214 1.68q.847.564 2.075.564c.8 0 1.536-.213 2.105-.603c.57-.39.94-.916 1.175-1.65c.076-.235.135-.558.177-.93a11 11 0 0 0 .043-1.207v-.82q0-.142-.14-.142h-3.064q-.14 0-.14.141v.956q0 .14.14.14h1.666q.084.001.084.086c0 .36 0 .62-.036.865c-.038.244-.1.447-.147.606c-.108.385-.348.664-.638.876s-.738.35-1.227.35c-.545 0-.901-.15-1.21-.353c-.306-.203-.517-.454-.67-.915a3 3 0 0 1-.147-.762a17.366 17.367 0 0 1-.034-.656q-.015-.39-.014-.939a26.401 26.403 0 0 1 .014-.938a16 16 0 0 1 .035-.656a3.2 3.2 0 0 1 .148-.76a1.9 1.9 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352c.508 0 .815.096 1.144.303c.33.207.528.492.764.925q.069.141.198.07l1.044-.43q.113-.072.042-.199a3.6 3.6 0 0 0-.466-.742a3 3 0 0 0-.679-.607a3.3 3.3 0 0 0-.903-.41A4 4 0 0 0 19.586 0M8.217 5.836c-1.69 0-3.036.086-4.297.086c-1.146 0-2.291 0-3.007-.029v.831l1.088.2c.744.144 1.174.488 1.174 2.264v11.288c0 1.777-.43 2.12-1.174 2.263l-1.088.2v.832c.773-.029 2.12-.086 3.465-.086c1.29 0 2.951.057 3.667.086v-.831l-1.49-.2c-.773-.115-1.174-.487-1.174-2.264v-4.784c.688.057 1.29.057 2.206.057c1.748 3.123 3.41 5.472 4.355 6.56c.86 1.032 2.177 1.691 3.839 1.691c.487 0 1.003-.086 1.318-.23v-.744c-1.031 0-2.063-.716-2.808-1.518c-1.26-1.376-2.95-3.582-4.355-6.074c2.32-.545 4.04-2.722 4.04-4.9c0-3.208-2.492-4.698-5.758-4.698zm-.515 1.29c2.406 0 3.839 1.26 3.839 3.552c0 2.263-1.547 3.782-4.097 3.782c-.974 0-1.404-.03-2.063-.086v-7.19c.66-.059 1.547-.059 2.32-.059z\"/>" },
+  ORCID: { viewBox: "0 0 24 24", body: "<path fill=\"#A6CE39\" d=\"M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12s12-5.372 12-12S18.628 0 12 0M7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947m-.722 3.038h1.444v10.041H6.647zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025c0 2.578-2.016 5.025-5.325 5.025h-3.919zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722c0-2.016-1.284-3.722-4.097-3.722z\"/>" },
+};
+const cards = [
+  { key:'email', label:'Email', accent:'#e1b977', handle:p.email, detail:'Research enquiries & collaborations', action:'Compose email', source:'University email' },
+  { key:'github', label:'GitHub', accent:'#c2d1c8', handle:'@mahamudSES', detail:'Code & research projects', action:'View GitHub', source:'Portfolio details' },
+  { key:'linkedin', label:'LinkedIn', accent:'#70b4f3', handle:p.role, detail:p.institution, action:'View LinkedIn', source:'Portfolio details' },
+  { key:'researchgate', label:'ResearchGate', accent:'#59d4c4', handle:'Soil & environmental sciences', detail:'Microplastics · soil aggregation', action:'View ResearchGate', source:'Portfolio details' },
+  { key:'orcid', label:'ORCID', accent:'#b7d96c', handle:'0009-0005-8158-8452', detail:'Researcher identifier', action:'View ORCID', source:'Portfolio details' },
+].map(card=>({...card,url:p.links.find(link=>link.label===card.label)!.url}));
+---
+<div class="connect-phones" data-connect-phones>
+  <p class="phones-touch-hint">Swipe to explore · Tap a card to preview</p>
+  <div class="phone-row" aria-label="Contact profiles">
+    {cards.map(card=>(
+      <a class="connect-phone" data-profile={card.key} href={card.url}
+        target={card.key==='email'?undefined:'_blank'} rel={card.key==='email'?undefined:'me noopener noreferrer'}
+        aria-label={card.action} style={`--phone-accent:${card.accent}`}>
+        <span class="phone-shell">
+          <span class="phone-front">
+            <svg viewBox={icons[card.label].viewBox} width="34" height="34" aria-hidden="true" focusable="false" set:html={icons[card.label].body} />
+            <span class="phone-label">{card.label}</span>
+          </span>
+          <span class="phone-preview" aria-hidden="true">
+            <span class="phone-top">
+              <svg viewBox={icons[card.label].viewBox} width="15" height="15" aria-hidden="true" focusable="false" set:html={icons[card.label].body} />
+              {card.label}
+            </span>
+            <span class="phone-avatar">{card.key==='email'?'@':card.key==='orcid'?'iD':'MH'}</span>
+            <span class="phone-name" data-name>{card.key==='email'?'Get in touch':p.name}</span>
+            <span class="phone-handle" data-handle>{card.handle}</span>
+            <span class="phone-detail" data-detail>{card.detail}</span>
+            <span class="phone-stats" data-stats hidden></span>
+            <span class="phone-source" data-source>{card.source}</span>
+            <span class="phone-cta">{card.action} <span aria-hidden="true">↗</span></span>
+          </span>
+        </span>
+      </a>
+    ))}
+  </div>
+  <dialog class="phone-dialog" aria-label="Contact profile preview">
+    <button class="phone-dialog-close" type="button" aria-label="Close preview">×</button>
+    <div class="phone-dialog-body"></div>
+  </dialog>
+</div>
+<script>
+  import '../scripts/contact-phones.js';
+</script>
