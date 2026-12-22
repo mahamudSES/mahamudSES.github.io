@@ -61,3 +61,7 @@
 .project-link:hover .project-title-link{background-size:100% 1px}
 .project-link:hover .project-title-link::after{opacity:1}
 }
+
+.thesis-video{grid-column:1/-1;margin:0;padding:0 1.25rem 1.25rem;min-width:0}
+.thesis-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px}
+.thesis-video figcaption{margin-top:.6rem}

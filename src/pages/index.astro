@@ -57,6 +57,7 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
         <article id="thesis" class="feature reveal">
           <div class="feature-copy"><p class="eyebrow">Master's thesis</p><h3>{p.education[0].work}</h3><p>{p.thesis}</p><p class="small muted">Thesis supervisor: <a href={p.supervisor.url} style="text-decoration:underline;text-underline-offset:3px">{p.supervisor.name}</a>, {p.supervisor.role}, {p.institution}</p><div class="tags"><span>PET</span><span>PVC</span><span>Loam soil</span><span>Freshwater & seawater</span></div></div>
           <div class="science-art" aria-label="Conceptual illustration of settling particles, not experimental data" role="img"><div class="water-lines"></div><div class="column"><div class="particle-field">{Array.from({length:48},(_,i)=><i style={`--x:${(i*37+13)%95}%;--y:${(i*19+7)%87}%;--s:${2+i%6}px;--o:${.25+(i%6)*.12};--delay:${i%8}s`}></i>)}</div><div class="sediment"></div></div><span class="art-caption">Conceptual illustration · not experimental data</span></div>
+          <figure class="thesis-video"><video data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/videos/thesis-method-poster.jpg" aria-label="Animation of the settling experiment method: particles settling in a measuring cylinder, image capture, Feret diameter and velocity measurement"><source src="/videos/thesis-method.mp4" type="video/mp4"/></video><figcaption class="small muted">Method illustration (animation). Values and graph are illustrative, not thesis results.</figcaption></figure>
         </article>
         <div id="classification" class="ongoing reveal"><div><p class="eyebrow">Ongoing research</p><h3>{p.ongoing.title}</h3></div><div><p>{p.ongoing.description}</p></div></div>
       </div>
@@ -88,6 +89,13 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
     import { gsap } from 'gsap';
     import { ScrollTrigger } from 'gsap/ScrollTrigger';
     gsap.registerPlugin(ScrollTrigger);
+    const clip=document.querySelector<HTMLVideoElement>('video[data-autoplay]');
+    if(clip){
+      clip.muted=true;
+      const start=()=>clip.play().catch(()=>{clip.controls=true;});
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches) clip.controls=true;
+      else new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&clip.paused)start();},{threshold:.25}).observe(clip);
+    }
     const theme = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
     const menu = document.querySelector<HTMLButtonElement>('#menu-toggle')!;
     const nav = document.querySelector<HTMLElement>('#nav-menu')!;
