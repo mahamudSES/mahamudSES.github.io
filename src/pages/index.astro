@@ -44,8 +44,8 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
         <SocialButtons />
       </div>
       <figure class="hero-figure">
-        <div class="hero-photo"><img src="/images/soil-water.webp" alt="Illustrative laboratory settling column containing suspended soil particles in water" width="1200" height="800" fetchpriority="high" /></div>
-        <figcaption><span>Soil–water interactions</span><span>AI-generated illustration</span></figcaption>
+        <div class="hero-photo"><img src="/images/profile-portrait.webp" alt="Portrait of Md Mahamud Hasan" width="1149" height="1369" fetchpriority="high" /></div>
+        <figcaption><span>Md Mahamud Hasan</span><span>Research Assistant · University of Barishal</span></figcaption>
       </figure>
     </section>
     <section id="research" class="research section">
@@ -131,6 +131,9 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
     });
   </script>
 <style>
+/* Keep the portrait uncropped on all screen sizes. */
+.hero-figure .hero-photo { aspect-ratio: 1149 / 1369; }
+.hero-figure .hero-photo img { object-fit: contain; object-position: center; filter: none; }
 /* Thesis-only editorial layout: copy on the left, video on the right. */
 #thesis.thesis-editorial {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
