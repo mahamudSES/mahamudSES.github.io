@@ -1,0 +1,105 @@
+---
+import '../../styles/global.css';
+import SEO from '../../components/SEO.astro';
+import { geo, mapPath } from '../../data/geoinset';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <SEO page="geoinset" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>try{const t=localStorage.getItem('mh-theme');if(t)document.documentElement.dataset.theme=t;}catch{}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="shell nav-inner">
+      <a class="brand" href="/" aria-label="Md Mahamud Hasan home"><span class="brand-mark">mh<span>.</span></span><span class="brand-text">Md Mahamud Hasan</span></a>
+      <a class="text-link" href="/#projects">← All projects</a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Open-source mapping tool</p>
+        <h1>GeoInset <em>Bangladesh</em></h1>
+        <p class="lead">I built GeoInset to turn field coordinates into study area maps. Enter a title and one or more sampling locations to place them on satellite imagery, with insets showing the district and its location in Bangladesh.</p>
+        <div class="actions">
+          <a class="button primary" href={geo.colab} target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
+          <a class="button secondary" href={geo.repo} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        </div>
+      </div>
+      <aside>
+        <h2>Run your own map</h2>
+        <p>Use your own Earth Engine-enabled Google Cloud project. Enter WGS84 coordinates in longitude, latitude order or upload a CSV with optional site labels.</p>
+        <p>The notebook exports a PNG, a PDF and JSON metadata.</p>
+        <a class="text-link" href={geo.repo + '/blob/v1.4.0/examples/sampling-points.csv'}>View example CSV ↗</a>
+      </aside>
+    </section>
+    <section aria-labelledby="maps">
+      <p class="eyebrow">Before and after</p>
+      <h2 id="maps">From sampling points to <em>study area maps</em></h2>
+      <p class="guide">Each pair shows the same locations. Select either map to see it at full size.</p>
+      <nav aria-label="Jump to a study area">
+        {geo.examples.map(site => <a class="text-link" href={'#' + site.id}>{site.name} ↓</a>)}
+      </nav>
+      {geo.examples.map((site,i) => (
+        <article id={site.id}>
+          <h3>{site.name}</h3>
+          <p>{site.note}</p>
+          <div class="pair">
+            {[true, false].map(input => (
+              <figure>
+                <figcaption>{input ? 'Before · ' + site.points : 'After · Generated map'}</figcaption>
+                <a href={mapPath(site.id, input)} target="_blank" rel="noopener noreferrer">
+                  <img src={mapPath(site.id, input)}
+                    width={input ? 1050 : 1800} height={input ? 707 : 1473}
+                    loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
+                    alt={site.points + ' in ' + site.name + (input ? ' on OpenStreetMap' : ' on Sentinel-2 imagery with district and Bangladesh locator maps')} />
+                </a>
+              </figure>
+            ))}
+          </div>
+        </article>
+      ))}
+    </section>
+    <footer>
+      <h3>Methods and map credits</h3>
+      <p>GeoInset uses Python, Rasterio, Google Earth Engine and Matplotlib. These previews come from v1.4 development runs. Sentinel-2 RGB imagery has a native resolution of 10 m.</p>
+      <p>Input maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Outputs contain modified Copernicus Sentinel data (2024), geoBoundaries v6 (CC BY 4.0) and JRC Global Surface Water v1.4 (1984–2021).</p>
+      <div class="actions">
+        <a href={geo.repo + '/blob/v1.4.0/METHODOLOGY.md'}>Methodology ↗</a>
+        <a href={geo.repo + '/blob/v1.4.0/DATA_SOURCES.md'}>Data sources and terms ↗</a>
+        <a href="/#projects">Back to projects</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
+<style>
+  .nav-inner {justify-content:space-between}
+  .intro {display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:clamp(32px,6vw,88px);padding-block:clamp(44px,6vw,82px)}
+  h1 {font-size:clamp(45px,5.4vw,78px);margin:14px 0 20px}
+  .lead {font-size:clamp(16px,1.5vw,19px);max-width:62ch}
+  .actions,nav {display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px}
+  aside {padding:clamp(20px,2.6vw,34px);background:var(--soft);border-left:3px solid var(--gold);font-size:15px}
+  aside h2 {font-size:29px;letter-spacing:-.035em}
+  aside p,aside a,footer p {margin-top:12px}
+  #maps {font-size:clamp(36px,4vw,56px);margin:12px 0}
+  .guide,article p,footer p {color:var(--muted)}
+  nav {margin:16px 0 28px}
+  article,footer {border-top:1px solid var(--line);padding:32px 0 44px}
+  h3 {font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+  .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
+  figcaption {font-size:14px;font-weight:700;margin-bottom:9px}
+  figure a {display:grid;place-items:center;background:white;aspect-ratio:1800/1473;border:1px solid var(--line);cursor:zoom-in}
+  figure a:hover {border-color:var(--accent)}
+  figure img {width:100%;height:auto}
+  footer {font-size:14px;padding-bottom:64px}
+  footer p {max-width:94ch}
+  footer a {text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:850px){.intro {grid-template-columns:1fr;gap:24px}}
+  @media(max-width:700px){.pair {grid-template-columns:1fr}figure a{aspect-ratio:auto}.actions,nav{gap:12px}.button{padding:11px 15px}article{padding:24px 0 30px}}
+</style>

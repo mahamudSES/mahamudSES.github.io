@@ -2,14 +2,16 @@
 import { profile as p } from '../data/profile';
 import { settlingProject as sp } from '../data/observed-vs-theoretical';
 
+import { geo, mapPath } from '../data/geoinset';
+
 interface Props {
-  page?: 'home' | 'cv' | 'settling';
+  page?: 'home' | 'cv' | 'settling' | 'geoinset';
 }
 
 const { page = 'home' } = Astro.props;
 const base = 'https://mahamudses.github.io';
 const home = base + '/';
-const paths = { home: '', cv: 'cv/', settling: sp.slug + '/' };
+const paths = { home: '', cv: 'cv/', geoinset: geo.path.slice(1), settling: sp.slug + '/' };
 const canonical = base + '/' + paths[page];
 const metadata = {
   home: {
@@ -20,14 +22,16 @@ const metadata = {
     title: 'Academic CV | Md Mahamud Hasan | University of Barishal',
     description: 'Academic CV of Md Mahamud Hasan, University of Barishal: soil and environmental sciences, microplastics research and thesis supervision by Dr. Ferdouse Zaman Tanu.',
   },
+  geoinset: { title: geo.title + ' | Md Mahamud Hasan', description: geo.description },
   settling: {
     title: sp.title + ' | Md Mahamud Hasan',
     description: 'Educational Python workflow comparing synthetic observed velocities with Stokes-law calculations: method, figures and limitations. All data are synthetic.',
   },
 };
 const { title, description } = metadata[page];
-const image = base + '/og-image.png';
-const imageAlt = 'Md Mahamud Hasan — Soil & Environmental Sciences, University of Barishal; illustrative soil–water settling column.';
+const isGeo = page === 'geoinset';
+const image = base + (isGeo ? mapPath('karnaphuli') : '/og-image.png');
+const imageAlt = isGeo ? 'GeoInset Bangladesh map of four sampling sites in the Karnaphuli estuary' : 'Md Mahamud Hasan — Soil & Environmental Sciences, University of Barishal; illustrative soil–water settling column.';
 const personId = home + '#person';
 const websiteId = home + '#website';
 const universityId = p.institutionUrl + '#university';
@@ -89,7 +93,7 @@ const website = {
   inLanguage: 'en',
   publisher: { '@id': personId },
 };
-const isSettling = page === 'settling';
+const isProject = page === 'settling' || isGeo;
 const softwareId = canonical + '#software';
 const breadcrumbId = canonical + '#breadcrumb';
 const pageData = {
@@ -100,7 +104,7 @@ const pageData = {
   description,
   inLanguage: 'en',
   isPartOf: { '@id': websiteId },
-  ...(isSettling
+  ...(isProject
     ? {
         mainEntity: { '@id': softwareId },
         about: [{ '@id': softwareId }],
@@ -114,8 +118,12 @@ const pageData = {
         mentions: [{ '@id': departmentId }, { '@id': supervisorId }],
       }),
 };
-// Only the settling-velocity page describes the repository; the licence is left out because the README says none has been chosen.
-const software = {
+const software = isGeo ? {
+  '@type': 'SoftwareSourceCode', '@id': softwareId,
+  name: geo.title, description: geo.description, url: canonical,
+  codeRepository: geo.repo, programmingLanguage: 'Python', runtimePlatform: 'Google Colab',
+  license: geo.repo + '/blob/v1.4.0/LICENSE', image, author: { '@id': personId },
+} : {
   '@type': 'SoftwareSourceCode',
   '@id': softwareId,
   name: sp.title,
@@ -145,10 +153,10 @@ const breadcrumb = {
   '@id': breadcrumbId,
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Md Mahamud Hasan — Academic Portfolio', item: home },
-    { '@type': 'ListItem', position: 2, name: sp.title, item: canonical },
+    { '@type': 'ListItem', position: 2, name: isGeo ? geo.title : sp.title, item: canonical },
   ],
 };
-const graph = isSettling
+const graph = isProject
   ? [person, website, pageData, university, department, software, breadcrumb]
   : [person, website, pageData, university, department, supervisor, thesis];
 const schema = { '@context': 'https://schema.org', '@graph': graph };
@@ -160,15 +168,15 @@ const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c');
 <meta name="author" content={p.name} />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="canonical" href={canonical} />
-<meta property="og:type" content={page === 'home' ? 'profile' : isSettling ? 'article' : 'website'} />
+<meta property="og:type" content={page === 'home' ? 'profile' : isProject ? 'article' : 'website'} />
 <meta property="og:site_name" content="Md Mahamud Hasan — Academic Portfolio" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={image} />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content={isGeo ? 'image/jpeg' : 'image/png'} />
+<meta property="og:image:width" content={isGeo ? '1800' : '1200'} />
+<meta property="og:image:height" content={isGeo ? '1473' : '630'} />
 <meta property="og:image:alt" content={imageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />

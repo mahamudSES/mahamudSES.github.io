@@ -5,6 +5,7 @@
 ## Main pages
 - [Academic portfolio](https://mahamudses.github.io/): Research interests, thesis, ongoing research, selected projects and experience.
 - [Research section](https://mahamudses.github.io/#research): thesis supervision, microplastic–soil aggregate settling and ongoing AI-based microplastic classification.
+- [GeoInset Bangladesh](https://mahamudses.github.io/projects/geoinset-bangladesh/) maps sampling coordinates with Google Earth Engine and Sentinel-2. Includes three before-and-after examples, source code and a Colab notebook.
 - [Academic CV](https://mahamudses.github.io/cv/): Education, academic projects, research experience, laboratory techniques and computing skills.
 - [Download CV](https://mahamudses.github.io/cv.pdf): Public PDF version.
 
