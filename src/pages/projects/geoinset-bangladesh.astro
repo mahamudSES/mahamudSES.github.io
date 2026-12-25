@@ -2,8 +2,8 @@
 import '../../styles/global.css';
 import '../../styles/project-readme.css';
 import SEO from '../../components/SEO.astro';
-import { geo, mapPath } from '../../data/geoinset';
-const release = geo.repo + '/blob/v1.4.0/';
+import { geo, mapPath, mapAlt } from '../../data/geoinset';
+const release = geo.repo + '/blob/v' + geo.version + '/';
 ---
 <!doctype html>
 <html lang="en">
@@ -19,7 +19,8 @@ const release = geo.repo + '/blob/v1.4.0/';
   </div>
   <article class="readme geo-readme">
     <p class="lede"><a class="badge-link" href={geo.colab} target="_blank" rel="noopener noreferrer"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" width="117" height="20"/></a>
-      Automated study area maps for Bangladesh using Python, GIS, remote sensing and Google Earth Engine. Generate a main map with country and district locator insets from a title and WGS84 sampling coordinates or CSV.</p>
+      {geo.summary}</p>
+    <p class="project-byline">Developed by <a href="/">{geo.author}</a> · <a href={geo.repo + '/releases/tag/v' + geo.version}>Version {geo.version}</a> · MIT-licensed code</p>
     <p class="notice">The examples are Sentinel-2 maps generated during v1.4 development. A user-owned Earth Engine-enabled project is required to run the notebook.</p>
     <h2 id="maps">From sampling points to study area maps</h2>
     <p>Select locations on an ordinary map, copy the coordinates in longitude, latitude order, and run the notebook. Click either map to view it at full size.</p>
@@ -34,7 +35,7 @@ const release = geo.repo + '/blob/v1.4.0/';
               <a href={mapPath(site.id,input)} target="_blank" rel="noopener noreferrer">
                 <img src={mapPath(site.id,input)} width={input ? 1050 : 1800} height={input ? 707 : 1473}
                   loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
-                  alt={site.points + ' in ' + site.name + (input ? ' on OpenStreetMap' : ' on Sentinel-2 imagery with district and Bangladesh locator maps')}/>
+                  alt={mapAlt(site, input)}/>
               </a>
             </figure>
           ))}
@@ -50,19 +51,36 @@ const release = geo.repo + '/blob/v1.4.0/';
       <li>PNG, PDF and JSON metadata; unique output folders and ZIP download.</li>
     </ul>
     <h2 id="quick-start">Quick start</h2>
-    <p>Open the notebook in Colab. Create or select a Google Cloud project, enable the Earth Engine API and register the project for Earth Engine access. Install dependencies, enter your own Earth Engine-enabled Cloud project ID, authenticate, and run the engine cells. Then run:</p>
+    <ol>
+      <li>Open the <a href={geo.colab}>GeoInset notebook in Google Colab</a>.</li>
+      <li>Create or select your own Google Cloud project, enable the Earth Engine API and register the project for Earth Engine access.</li>
+      <li>Install dependencies, enter your own project ID, authenticate and run the engine cells.</li>
+      <li>Enter a title and location coordinates, then generate the map.</li>
+    </ol>
     <pre tabindex="0"><code>{'generate_map("My study area", [(90.365, 22.7045)], basemap="sentinel2")'}</code></pre>
     <p>Coordinates are longitude, latitude in WGS84. CSV columns: <code>longitude,latitude,label</code> (label optional). For Bengali text run the optional font setup. See <a href="https://developers.google.com/earth-engine/guides/access">Earth Engine access</a>. Requirements: Python 3, internet access, an Earth Engine-enabled project and the packages in <a href={release + 'requirements.txt'}>requirements.txt</a>. Do not share credentials.</p>
     <h2 id="methodology">Methodology and reproducibility</h2>
     <p>Title and points → input validation → study extent and administrative boundaries → imagery and optional water layers → cartographic layout → PNG/PDF/JSON.</p>
     <p>The workflow uses Python, Rasterio, Google Earth Engine and Matplotlib. Direct dependency versions are recorded in <a href={release + 'requirements.txt'}>requirements.txt</a> and example metadata. Live services may change; identical pixels are not guaranteed. See <a href={release + 'METHODOLOGY.md'}>methodology</a> and <a href={release + 'DATA_SOURCES.md'}>data sources</a>.</p>
+    <h2 id="data-sources">Data sources and limitations</h2>
+    <ul class="source-list">{geo.sources.map(source => <li><a href={source.url}>{source.name}</a> — {source.purpose}.</li>)}</ul>
+    <p>The optional MNDWI water estimates are not independently validated. The JRC layer represents historical water occurrence rather than current conditions. Inspect map labels, scale bars, imagery and source credits before publication.</p>
     <h2 id="faq">FAQ</h2>
-    <p><strong>Can I use this for another river?</strong> Yes, within Bangladesh and within 10 km of its mapped boundary, with study windows up to 250 km; replace the title and coordinates.</p>
-    <p><strong>Why does imagery look blurred?</strong> Sentinel-2 RGB has 10 m native resolution. Higher export DPI does not add spatial detail.</p>
-    <p><strong>Can I publish Esri maps?</strong> Only when applicable service access, attribution and publication permissions allow it. This repository does not grant those rights.</p>
-    <p><strong>Is it free to use?</strong> Original code is MIT-licensed; Earth Engine and imagery services have separate eligibility, access and usage terms.</p>
+    <h3 id="create-sampling-map">How can I create a research sampling location map in Bangladesh?</h3>
+    <p>Use the GeoInset notebook in Colab with your own Earth Engine project. Enter a study-area title and one or more longitude–latitude pairs, or a CSV file. The notebook generates the main map and locator insets automatically.</p>
+    <h3 id="single-point">Can I create a map from just one GPS point?</h3>
+    <p>Yes. A single coordinate is enough, and multiple points are also supported. The Barishal urban example demonstrates the single-point workflow.</p>
+    <h3 id="coverage">Can I use this for another river or location?</h3>
+    <p>Yes, for locations in Bangladesh and within 10 km of its mapped boundary, with study windows up to 250 km. Replace the title and coordinates.</p>
+    <h3 id="resolution">Why does satellite imagery look blurred?</h3>
+    <p>Sentinel-2 RGB has 10 m native resolution. Higher export DPI does not add spatial detail.</p>
+    <h3 id="publication">Can I publish the generated map?</h3>
+    <p>Check the applicable dataset terms and retain map credits. Esri imagery requires appropriate service access and publication permissions. The public examples use Sentinel-2.</p>
+    <h3 id="cost-license">Is GeoInset free to use?</h3>
+    <p>The source code is free under the MIT license. Earth Engine and imagery services have separate eligibility, access and usage terms.</p>
     <h2 id="citation">Citation and license</h2>
-    <p>See <a href={release + 'CITATION.cff'}>CITATION.cff</a>. MIT applies to original software, not third-party data or imagery. Preserve source credits on maps.</p>
+    <p>Hasan, Md Mahamud. (2026). <cite>GeoInset Bangladesh</cite> (v{geo.version}) [Computer software]. GitHub. <a href={geo.repo + '/releases/tag/v' + geo.version}>Versioned release</a>. See <a href={release + 'CITATION.cff'}>CITATION.cff</a> for citation metadata.</p>
+    <p><a href={release + 'LICENSE'}>MIT license</a> applies to original software only. Preserve third-party data and imagery credits.</p>
     <a class="text-link" href="/#projects">← Back to projects</a>
   </article>
 </main>
@@ -71,7 +89,10 @@ const release = geo.repo + '/blob/v1.4.0/';
 <style>
 .geo-readme a:not(.badge-link):not(:has(img)){text-decoration:underline;text-underline-offset:3px}
 .geo-readme h3{font-size:24px;margin:26px 0 10px}
-.geo-readme ul{list-style:disc;padding-left:23px;line-height:1.75;margin:12px 0}
+.geo-readme ul,.geo-readme ol{padding-left:23px;line-height:1.75;margin:12px 0}
+.geo-readme ul{list-style:disc}
+.geo-readme ol{list-style:decimal}
+.geo-readme .project-byline{font-size:13px;color:var(--muted)}
 .geo-readme li{margin:6px 0}
 .map-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 28px}
 .geo-readme .map-pair figure{display:flex;min-width:0;flex-direction:column;margin:0}

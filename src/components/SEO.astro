@@ -2,7 +2,7 @@
 import { profile as p } from '../data/profile';
 import { settlingProject as sp } from '../data/observed-vs-theoretical';
 
-import { geo, mapPath } from '../data/geoinset';
+import { geo, mapPath, mapAlt } from '../data/geoinset';
 
 interface Props {
   page?: 'home' | 'cv' | 'settling' | 'geoinset';
@@ -22,7 +22,7 @@ const metadata = {
     title: 'Academic CV | Md Mahamud Hasan | University of Barishal',
     description: 'Academic CV of Md Mahamud Hasan, University of Barishal: soil and environmental sciences, microplastics research and thesis supervision by Dr. Ferdouse Zaman Tanu.',
   },
-  geoinset: { title: geo.title + ' | Md Mahamud Hasan', description: geo.description },
+  geoinset: { title: geo.searchTitle, description: geo.description },
   settling: {
     title: sp.title + ' | Md Mahamud Hasan',
     description: 'Educational Python workflow comparing synthetic observed velocities with Stokes-law calculations: method, figures and limitations. All data are synthetic.',
@@ -111,6 +111,7 @@ const pageData = {
         author: { '@id': personId },
         mentions: [{ '@id': personId }],
         breadcrumb: { '@id': breadcrumbId },
+        ...(isGeo ? { primaryImageOfPage: { '@id': image + '#image' } } : {}),
       }
     : {
         mainEntity: { '@id': personId },
@@ -118,11 +119,31 @@ const pageData = {
         mentions: [{ '@id': departmentId }, { '@id': supervisorId }],
       }),
 };
+const geoImages = geo.examples.flatMap(site => [true, false].map(input => {
+  const url = base + mapPath(site.id, input);
+  return {
+    '@type': 'ImageObject', '@id': url + '#image', contentUrl: url, url,
+    name: mapAlt(site, input),
+    caption: (input ? 'Before: sampling locations — ' : 'After: generated map — ') + site.name,
+    width: input ? 1050 : 1800, height: input ? 707 : 1473,
+    encodingFormat: input ? 'image/png' : 'image/jpeg',
+    creditText: input ? '© OpenStreetMap contributors (ODbL)' :
+      'Modified Copernicus Sentinel data (2024); geoBoundaries v6 (CC BY 4.0); JRC Global Surface Water v1.4.',
+  };
+}));
 const software = isGeo ? {
   '@type': 'SoftwareSourceCode', '@id': softwareId,
-  name: geo.title, description: geo.description, url: canonical,
+  name: geo.title, description: geo.summary, url: canonical,
+  mainEntityOfPage: { '@id': canonical + '#webpage' },
   codeRepository: geo.repo, programmingLanguage: 'Python', runtimePlatform: 'Google Colab',
-  license: geo.repo + '/blob/v1.4.0/LICENSE', image, author: { '@id': personId },
+  version: geo.version, datePublished: geo.releaseDate, inLanguage: 'en',
+  license: geo.repo + '/blob/v' + geo.version + '/LICENSE',
+  isAccessibleForFree: true, author: { '@id': personId },
+  keywords: geo.keywords,
+  spatialCoverage: { '@type': 'Country', name: 'Bangladesh' },
+  image: geoImages,
+  citation: geo.sources.map(source => ({ '@type': 'CreativeWork', name: source.name, url: source.url })),
+
 } : {
   '@type': 'SoftwareSourceCode',
   '@id': softwareId,

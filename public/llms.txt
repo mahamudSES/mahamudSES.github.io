@@ -9,6 +9,15 @@
 - [Academic CV](https://mahamudses.github.io/cv/): Education, academic projects, research experience, laboratory techniques and computing skills.
 - [Download CV](https://mahamudses.github.io/cv.pdf): Public PDF version.
 
+## GeoInset Bangladesh
+- [Project overview and examples](https://mahamudses.github.io/projects/geoinset-bangladesh/#maps): Open-source Python notebook by Md Mahamud Hasan for generating research sampling location and study area maps in Bangladesh. Examples cover Karnaphuli–Bay of Bengal estuary, Kirtonkhola River and Barishal city.
+- [Quick start](https://mahamudses.github.io/projects/geoinset-bangladesh/#quick-start): Use a title and one or more WGS84 longitude–latitude coordinates or a CSV. Requires the user's own Earth Engine-enabled Google Cloud project. Exports PNG, PDF and JSON metadata with country and district locator insets, north arrows, scale bars and legends.
+- [Source code](https://github.com/mahamudSES/geoinset-bangladesh) and [v1.4.0 release](https://github.com/mahamudSES/geoinset-bangladesh/releases/tag/v1.4.0).
+- [Google Colab notebook](https://colab.research.google.com/github/mahamudSES/geoinset-bangladesh/blob/main/GeoInset_Bangladesh.ipynb).
+- [Methodology](https://github.com/mahamudSES/geoinset-bangladesh/blob/v1.4.0/METHODOLOGY.md), [data sources and terms](https://github.com/mahamudSES/geoinset-bangladesh/blob/v1.4.0/DATA_SOURCES.md), and [example sampling coordinates](https://github.com/mahamudSES/geoinset-bangladesh/blob/v1.4.0/examples/sampling-points.csv).
+- [FAQ and limitations](https://mahamudses.github.io/projects/geoinset-bangladesh/#faq): Sentinel-2 RGB has 10 m native resolution; historical JRC water and MNDWI estimates are not independent field validation. The Barishal point is illustrative.
+- [Citation metadata](https://github.com/mahamudSES/geoinset-bangladesh/blob/v1.4.0/CITATION.cff): GeoInset Bangladesh v1.4.0, MIT-licensed source code, separate third-party data terms.
+
 ## Academic background
 - Master of Science (Thesis) in Soil & Environmental Sciences, University of Barishal, 2024–2026.
 - Bachelor of Science in Soil & Environmental Sciences, University of Barishal, 2019–2024.

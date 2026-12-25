@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://mahamudses.github.io/</loc></url>
   <url><loc>https://mahamudses.github.io/cv/</loc></url>
-  <url><loc>https://mahamudses.github.io/projects/geoinset-bangladesh/</loc></url>
+  <url>
+    <loc>https://mahamudses.github.io/projects/geoinset-bangladesh/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://mahamudses.github.io/images/geoinset/karnaphuli-input.png</image:loc></image:image>
+    <image:image><image:loc>https://mahamudses.github.io/images/geoinset/karnaphuli.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mahamudses.github.io/images/geoinset/kirtonkhola-input.png</image:loc></image:image>
+    <image:image><image:loc>https://mahamudses.github.io/images/geoinset/kirtonkhola.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mahamudses.github.io/images/geoinset/barishal-input.png</image:loc></image:image>
+    <image:image><image:loc>https://mahamudses.github.io/images/geoinset/barishal.jpg</image:loc></image:image>
+  </url>
 </urlset>

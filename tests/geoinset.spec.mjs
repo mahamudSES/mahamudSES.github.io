@@ -39,3 +39,57 @@ for (const width of [375, 1280]) {
     await expect(page).toHaveURL(/\/projects\/geoinset-bangladesh\/$/);
   });
 }
+
+test.describe('GeoInset search discovery and crawlable content', () => {
+  test.use({ javaScriptEnabled: false });
+  test('project metadata, entity graph, image sitemap and answer content', async ({ page, request }) => {
+    const base = 'https://mahamudses.github.io';
+    const path = '/projects/geoinset-bangladesh/';
+    const canonical = base + path;
+    const repo = 'https://github.com/mahamudSES/geoinset-bangladesh';
+    await page.goto(path);
+    await expect(page).toHaveTitle('GeoInset Bangladesh | Research Sampling Map Generator');
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /research sampling maps in Bangladesh.*Google Earth Engine.*Sentinel-2/i);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', base + '/images/geoinset/karnaphuli.jpg');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/);
+    const json = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    const graph = json['@graph'];
+    const software = graph.find(n => n['@type'] === 'SoftwareSourceCode');
+    const person = graph.find(n => n['@type'] === 'Person');
+    const webpage = graph.find(n => n['@type'] === 'WebPage');
+    const crumbs = graph.find(n => n['@type'] === 'BreadcrumbList');
+    expect(software.name).toBe('GeoInset Bangladesh');
+    expect(software.version).toBe('1.4.0');
+    expect(software.codeRepository).toBe(repo);
+    expect(software.license).toBe(repo + '/blob/v1.4.0/LICENSE');
+    expect(software.author['@id']).toBe(person['@id']);
+    expect(webpage.mainEntity['@id']).toBe(software['@id']);
+    expect(crumbs.itemListElement.at(-1).item).toBe(canonical);
+    expect(software.citation).toHaveLength(4);
+    expect(software.spatialCoverage.name).toBe('Bangladesh');
+    expect(software.image).toHaveLength(6);
+    expect(software.image.some(img => img['@id'] === webpage.primaryImageOfPage['@id'])).toBe(true);
+    await expect(page.locator('main .project-byline')).toContainText('Md Mahamud Hasan');
+    await expect(page.locator('main .project-byline')).toContainText('Version 1.4.0');
+    await expect(page.locator('#single-point')).toBeVisible();
+    await expect(page.locator('#data-sources')).toBeVisible();
+    await expect(page.locator('main')).toContainText('not independently validated');
+    const figures = await page.locator('figure img').evaluateAll(imgs => imgs.map(img => ({ url: img.src, alt: img.alt })));
+    for (const img of software.image) {
+      expect(figures).toContainEqual({ url: img.contentUrl, alt: img.name });
+      expect((await request.get(new URL(img.contentUrl).pathname)).ok()).toBe(true);
+    }
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect(sitemap).toContain('<loc>' + canonical + '</loc>');
+    for (const img of software.image) expect(sitemap).toContain('<image:loc>' + img.contentUrl + '</image:loc>');
+    const llms = await (await request.get('/llms.txt')).text();
+    expect(llms).toContain(canonical + '#quick-start');
+    expect(llms).toContain(repo + '/releases/tag/v1.4.0');
+    const robots = await (await request.get('/robots.txt')).text();
+    expect(robots).toContain('User-agent: OAI-SearchBot\nAllow: /');
+    expect(robots).toContain('User-agent: GPTBot\nDisallow: /');
+  });
+});
