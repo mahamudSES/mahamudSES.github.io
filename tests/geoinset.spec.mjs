@@ -77,9 +77,10 @@ test.describe('GeoInset search discovery and crawlable content', () => {
     await expect(page.locator('#single-point')).toBeVisible();
     await expect(page.locator('#data-sources')).toBeVisible();
     await expect(page.locator('main')).toContainText('not independently validated');
-    const figures = await page.locator('figure img').evaluateAll(imgs => imgs.map(img => ({ url: img.src, alt: img.alt })));
+    const figures = await page.locator('figure img').evaluateAll(imgs => imgs.map(img => ({ url: new URL(img.src).pathname, alt: img.alt })));
     for (const img of software.image) {
-      expect(figures).toContainEqual({ url: img.contentUrl, alt: img.name });
+      expect(new URL(img.contentUrl).origin).toBe(base);
+      expect(figures).toContainEqual({ url: new URL(img.contentUrl).pathname, alt: img.name });
       expect((await request.get(new URL(img.contentUrl).pathname)).ok()).toBe(true);
     }
     const sitemap = await (await request.get('/sitemap.xml')).text();
