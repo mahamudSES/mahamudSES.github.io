@@ -22,7 +22,7 @@ test('mobile menu, contact and overflow',async({page})=>{
 
 (showSettlingProject ? test : test.skip)('settling velocity card shows a hover cue and opens its README page',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
- const card=page.locator('.project-link');await card.scrollIntoViewIfNeeded();
+ const card=page.locator('.project-link[data-href="/observed-vs-theoretical-settling-velocity/"]');await card.scrollIntoViewIfNeeded();
  const border=()=>card.evaluate(el=>getComputedStyle(el).borderTopColor);
  const before=await border();
  await card.locator('.project-note').hover();
@@ -33,7 +33,7 @@ test('mobile menu, contact and overflow',async({page})=>{
 });
 (showSettlingProject ? test : test.skip)('repository link and carousel dots inside the card keep their own behaviour',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
- const card=page.locator('.project-link');await card.scrollIntoViewIfNeeded();
+ const card=page.locator('.project-link[data-href="/observed-vs-theoretical-settling-velocity/"]');await card.scrollIntoViewIfNeeded();
  await expect(card.locator('.settling-link')).toHaveAttribute('href','https://github.com/mahamudSES/observed-vs-theoretical-settling-velocity');
  await card.locator('.settling-dots button').nth(1).click();
  await expect(card.locator('.settling-dots button').nth(1)).toHaveAttribute('aria-pressed','true');

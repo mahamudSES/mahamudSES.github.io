@@ -1,105 +1,83 @@
 ---
 import '../../styles/global.css';
+import '../../styles/project-readme.css';
 import SEO from '../../components/SEO.astro';
 import { geo, mapPath } from '../../data/geoinset';
+const release = geo.repo + '/blob/v1.4.0/';
 ---
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <SEO page="geoinset" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script is:inline>try{const t=localStorage.getItem('mh-theme');if(t)document.documentElement.dataset.theme=t;}catch{}</script>
-</head>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><SEO page="geoinset" /><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><script is:inline>try{const t=localStorage.getItem('mh-theme');if(t)document.documentElement.dataset.theme=t;}catch{}</script></head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
-    <div class="shell nav-inner">
-      <a class="brand" href="/" aria-label="Md Mahamud Hasan home"><span class="brand-mark">mh<span>.</span></span><span class="brand-text">Md Mahamud Hasan</span></a>
-      <a class="text-link" href="/#projects">← All projects</a>
-    </div>
-  </header>
-  <main class="shell" id="main">
-    <section class="intro">
-      <div>
-        <p class="eyebrow">Open-source mapping tool</p>
-        <h1>GeoInset <em>Bangladesh</em></h1>
-        <p class="lead">I built GeoInset to turn field coordinates into study area maps. Enter a title and one or more sampling locations to place them on satellite imagery, with insets showing the district and its location in Bangladesh.</p>
-        <div class="actions">
-          <a class="button primary" href={geo.colab} target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
-          <a class="button secondary" href={geo.repo} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell nav-inner"><a class="brand" href="/"><span class="brand-mark">mh<span>.</span></span><span class="brand-text">Mahamud Hasan</span></a><a class="text-link" style="margin-left:auto" href="/#projects">← Portfolio</a></div></header>
+<main id="main" class="readme-page shell">
+  <p class="eyebrow">README · GitHub repository</p>
+  <div class="readme-actions">
+    <h1>{geo.title}</h1>
+    <a class="repo-button" href={geo.repo} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>Explore repository</span></a>
+  </div>
+  <article class="readme geo-readme">
+    <p class="lede"><a class="badge-link" href={geo.colab} target="_blank" rel="noopener noreferrer"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" width="117" height="20"/></a>
+      Automated study area maps for Bangladesh using Python, GIS, remote sensing and Google Earth Engine. Generate a main map with country and district locator insets from a title and WGS84 sampling coordinates or CSV.</p>
+    <p class="notice">The examples are Sentinel-2 maps generated during v1.4 development. A user-owned Earth Engine-enabled project is required to run the notebook.</p>
+    <h2 id="maps">From sampling points to study area maps</h2>
+    <p>Select locations on an ordinary map, copy the coordinates in longitude, latitude order, and run the notebook. Click either map to view it at full size.</p>
+    {geo.examples.map((site,i) => (
+      <section class="map-case" id={site.id}>
+        <h3>{site.name} · {site.points}</h3>
+        <p>{site.note}</p>
+        <div class="map-pair">
+          {[true,false].map(input => (
+            <figure>
+              <figcaption>{input ? 'Before · Sampling locations' : 'After · Generated map'}</figcaption>
+              <a href={mapPath(site.id,input)} target="_blank" rel="noopener noreferrer">
+                <img src={mapPath(site.id,input)} width={input ? 1050 : 1800} height={input ? 707 : 1473}
+                  loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
+                  alt={site.points + ' in ' + site.name + (input ? ' on OpenStreetMap' : ' on Sentinel-2 imagery with district and Bangladesh locator maps')}/>
+              </a>
+            </figure>
+          ))}
         </div>
-      </div>
-      <aside>
-        <h2>Run your own map</h2>
-        <p>Use your own Earth Engine-enabled Google Cloud project. Enter WGS84 coordinates in longitude, latitude order or upload a CSV with optional site labels.</p>
-        <p>The notebook exports a PNG, a PDF and JSON metadata.</p>
-        <a class="text-link" href={geo.repo + '/blob/v1.4.0/examples/sampling-points.csv'}>View example CSV ↗</a>
-      </aside>
-    </section>
-    <section aria-labelledby="maps">
-      <p class="eyebrow">Before and after</p>
-      <h2 id="maps">From sampling points to <em>study area maps</em></h2>
-      <p class="guide">Each pair shows the same locations. Select either map to see it at full size.</p>
-      <nav aria-label="Jump to a study area">
-        {geo.examples.map(site => <a class="text-link" href={'#' + site.id}>{site.name} ↓</a>)}
-      </nav>
-      {geo.examples.map((site,i) => (
-        <article id={site.id}>
-          <h3>{site.name}</h3>
-          <p>{site.note}</p>
-          <div class="pair">
-            {[true, false].map(input => (
-              <figure>
-                <figcaption>{input ? 'Before · ' + site.points : 'After · Generated map'}</figcaption>
-                <a href={mapPath(site.id, input)} target="_blank" rel="noopener noreferrer">
-                  <img src={mapPath(site.id, input)}
-                    width={input ? 1050 : 1800} height={input ? 707 : 1473}
-                    loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
-                    alt={site.points + ' in ' + site.name + (input ? ' on OpenStreetMap' : ' on Sentinel-2 imagery with district and Bangladesh locator maps')} />
-                </a>
-              </figure>
-            ))}
-          </div>
-        </article>
-      ))}
-    </section>
-    <footer>
-      <h3>Methods and map credits</h3>
-      <p>GeoInset uses Python, Rasterio, Google Earth Engine and Matplotlib. These previews come from v1.4 development runs. Sentinel-2 RGB imagery has a native resolution of 10 m.</p>
-      <p>Input maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Outputs contain modified Copernicus Sentinel data (2024), geoBoundaries v6 (CC BY 4.0) and JRC Global Surface Water v1.4 (1984–2021).</p>
-      <div class="actions">
-        <a href={geo.repo + '/blob/v1.4.0/METHODOLOGY.md'}>Methodology ↗</a>
-        <a href={geo.repo + '/blob/v1.4.0/DATA_SOURCES.md'}>Data sources and terms ↗</a>
-        <a href="/#projects">Back to projects</a>
-      </div>
-    </footer>
-  </main>
+      </section>
+    ))}
+    <p class="notice">Original exports are 600 DPI; the images here are resized for web display. Barishal coordinates are illustrative and were not field-verified. Input maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Outputs contain modified Copernicus Sentinel data (2024), geoBoundaries v6 (CC BY 4.0) and JRC Global Surface Water v1.4 (1984–2021). <a href={release + 'examples/sampling-points.csv'}>Example coordinates (CSV)</a>.</p>
+    <h2 id="features">Features</h2>
+    <ul>
+      <li>Automated country and district locator insets, straight connectors, north arrows, scale bars and legends.</li>
+      <li>Custom sampling labels, CSV input, Bengali titles and labels, configurable buffer and water overlays.</li>
+      <li>Sentinel-2 default basemap; optional Esri imagery subject to appropriate access and publication authorization.</li>
+      <li>PNG, PDF and JSON metadata; unique output folders and ZIP download.</li>
+    </ul>
+    <h2 id="quick-start">Quick start</h2>
+    <p>Open the notebook in Colab. Create or select a Google Cloud project, enable the Earth Engine API and register the project for Earth Engine access. Install dependencies, enter your own Earth Engine-enabled Cloud project ID, authenticate, and run the engine cells. Then run:</p>
+    <pre tabindex="0"><code>{'generate_map("My study area", [(90.365, 22.7045)], basemap="sentinel2")'}</code></pre>
+    <p>Coordinates are longitude, latitude in WGS84. CSV columns: <code>longitude,latitude,label</code> (label optional). For Bengali text run the optional font setup. See <a href="https://developers.google.com/earth-engine/guides/access">Earth Engine access</a>. Requirements: Python 3, internet access, an Earth Engine-enabled project and the packages in <a href={release + 'requirements.txt'}>requirements.txt</a>. Do not share credentials.</p>
+    <h2 id="methodology">Methodology and reproducibility</h2>
+    <p>Title and points → input validation → study extent and administrative boundaries → imagery and optional water layers → cartographic layout → PNG/PDF/JSON.</p>
+    <p>The workflow uses Python, Rasterio, Google Earth Engine and Matplotlib. Direct dependency versions are recorded in <a href={release + 'requirements.txt'}>requirements.txt</a> and example metadata. Live services may change; identical pixels are not guaranteed. See <a href={release + 'METHODOLOGY.md'}>methodology</a> and <a href={release + 'DATA_SOURCES.md'}>data sources</a>.</p>
+    <h2 id="faq">FAQ</h2>
+    <p><strong>Can I use this for another river?</strong> Yes, within Bangladesh and within 10 km of its mapped boundary, with study windows up to 250 km; replace the title and coordinates.</p>
+    <p><strong>Why does imagery look blurred?</strong> Sentinel-2 RGB has 10 m native resolution. Higher export DPI does not add spatial detail.</p>
+    <p><strong>Can I publish Esri maps?</strong> Only when applicable service access, attribution and publication permissions allow it. This repository does not grant those rights.</p>
+    <p><strong>Is it free to use?</strong> Original code is MIT-licensed; Earth Engine and imagery services have separate eligibility, access and usage terms.</p>
+    <h2 id="citation">Citation and license</h2>
+    <p>See <a href={release + 'CITATION.cff'}>CITATION.cff</a>. MIT applies to original software, not third-party data or imagery. Preserve source credits on maps.</p>
+    <a class="text-link" href="/#projects">← Back to projects</a>
+  </article>
+</main>
 </body>
 </html>
 <style>
-  .nav-inner {justify-content:space-between}
-  .intro {display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:clamp(32px,6vw,88px);padding-block:clamp(44px,6vw,82px)}
-  h1 {font-size:clamp(45px,5.4vw,78px);margin:14px 0 20px}
-  .lead {font-size:clamp(16px,1.5vw,19px);max-width:62ch}
-  .actions,nav {display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px}
-  aside {padding:clamp(20px,2.6vw,34px);background:var(--soft);border-left:3px solid var(--gold);font-size:15px}
-  aside h2 {font-size:29px;letter-spacing:-.035em}
-  aside p,aside a,footer p {margin-top:12px}
-  #maps {font-size:clamp(36px,4vw,56px);margin:12px 0}
-  .guide,article p,footer p {color:var(--muted)}
-  nav {margin:16px 0 28px}
-  article,footer {border-top:1px solid var(--line);padding:32px 0 44px}
-  h3 {font-size:clamp(28px,3vw,36px);margin-bottom:6px}
-  .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
-  figcaption {font-size:14px;font-weight:700;margin-bottom:9px}
-  figure a {display:grid;place-items:center;background:white;aspect-ratio:1800/1473;border:1px solid var(--line);cursor:zoom-in}
-  figure a:hover {border-color:var(--accent)}
-  figure img {width:100%;height:auto}
-  footer {font-size:14px;padding-bottom:64px}
-  footer p {max-width:94ch}
-  footer a {text-decoration:underline;text-underline-offset:4px}
-  @media(max-width:850px){.intro {grid-template-columns:1fr;gap:24px}}
-  @media(max-width:700px){.pair {grid-template-columns:1fr}figure a{aspect-ratio:auto}.actions,nav{gap:12px}.button{padding:11px 15px}article{padding:24px 0 30px}}
+.geo-readme a:not(.badge-link):not(:has(img)){text-decoration:underline;text-underline-offset:3px}
+.geo-readme h3{font-size:24px;margin:26px 0 10px}
+.geo-readme ul{list-style:disc;padding-left:23px;line-height:1.75;margin:12px 0}
+.geo-readme li{margin:6px 0}
+.map-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 28px}
+.geo-readme .map-pair figure{display:flex;min-width:0;flex-direction:column;margin:0}
+.geo-readme .map-pair figcaption{font-size:13px;font-style:normal;font-weight:700;margin:0 0 9px;color:var(--ink)}
+.map-pair figure a{display:grid;place-items:center;background:white;border:1px solid var(--line);aspect-ratio:1800/1473;cursor:zoom-in}
+.map-pair figure a:hover{border-color:var(--accent)}
+.geo-readme .map-pair img{width:100%;height:auto;padding:0;border:0}
+@media(max-width:600px){.map-pair{grid-template-columns:1fr;gap:16px}.map-pair figure a{aspect-ratio:auto}}
 </style>

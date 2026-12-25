@@ -65,19 +65,21 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
     <section id="projects" class="section shell">
       <div class="section-head"><p class="eyebrow">Selected work</p><h2>From observation<br/><em>to computation.</em></h2><p>Open-source tools and reproducible workflows for environmental mapping and data analysis.</p></div>
       <div class="project-grid">
-        <article class="project geo-card reveal">
-          <div class="project-image geo-cover">
-            <img src={mapPath('karnaphuli')} alt="Karnaphuli estuary study area with four sampling sites and two locator maps" width="1800" height="1473" loading="lazy" />
+        <article class="project project-link geo-card reveal" data-href={geo.path}>
+          <div class="project-image settling-carousel" aria-label="GeoInset study area maps">
+            <div class="settling-track">
+              {geo.examples.map(site => <img src={mapPath(site.id)} alt={site.name + ' study area with sampling locations and locator maps'} width="1800" height="1473" loading="lazy" />)}
+            </div>
+            <div class="settling-dots" hidden>
+              {geo.examples.map((site,i) => <button type="button" aria-label={'Show ' + site.name + ' map'} aria-pressed={i === 0}></button>)}
+            </div>
           </div>
           <div class="project-body">
             <p class="eyebrow">Python · Google Earth Engine · Sentinel-2</p>
-            <h3>{geo.title}</h3>
-            <p>Turn sampling coordinates or a CSV file into a satellite map with district and country insets. Compare the results for an estuary, a river and an urban site.</p>
-            <div class="geo-actions">
-              <a class="text-link geo-details" href={geo.path}>View map examples <span aria-hidden="true">→</span></a>
-              <a class="text-link" href={geo.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a class="text-link" href={geo.colab} target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
-            </div>
+            <h3><a class="project-title-link" href={geo.path}>{geo.title}</a></h3>
+            <p>Turn sampling coordinates or a CSV file into a satellite study-area map with district and country locator insets, north arrows, scale bars and legends.</p>
+            <p class="project-note">Three examples generated using Sentinel-2 imagery. The Barishal point is illustrative.</p>
+            <div class="settling-link-wrap"><a class="settling-link" href={geo.repo} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>Explore repository<svg class="settling-git" aria-hidden="true" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path d="M16 2 30 16 16 30 2 16Z"/><path d="M11 7 22 18M16 12V23"/></g><g fill="currentColor"><circle cx="16" cy="12" r="2.6"/><circle cx="22" cy="18" r="2.6"/><circle cx="16" cy="23" r="2.6"/></g></svg></a></div>
           </div>
         </article>
         {showSettlingProject && (
@@ -147,13 +149,6 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
     });
   </script>
 <style>
-.geo-card {position:relative;min-width:0}
-.geo-card:hover,.geo-card:focus-within {border-color:var(--accent)}
-.geo-cover {display:block;width:100%;padding:6px}
-.geo-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:auto}
-.geo-details::after {content:"";position:absolute;inset:0}
-.geo-actions a:not(.geo-details) {position:relative;z-index:1}
-@media(max-width:650px){.geo-cover{aspect-ratio:1.45}.geo-actions{gap:12px 18px}}
 /* Keep the portrait uncropped on all screen sizes. */
 .hero-figure .hero-photo { aspect-ratio: 1149 / 1369; }
 .hero-figure .hero-photo img { object-fit: contain; object-position: center; filter: none; }
@@ -194,7 +189,7 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
 .settling-carousel .settling-track img{position:absolute;inset:0;width:100%;max-width:100%;height:100%;object-fit:contain;padding:10px;visibility:hidden}.settling-carousel .settling-track img:first-child,.settling-carousel .settling-track img.active{visibility:visible}.settling-carousel .settling-track.ready img:not(.active){visibility:hidden}
 .settling-dots{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:0;padding:1px 3px;border-radius:99px;background:rgba(20,30,25,.78);backdrop-filter:blur(6px)}
 .settling-dots[hidden]{display:none}
-.settling-dots button{display:grid;place-items:center;width:13px;height:13px;border:0;background:transparent;color:white;cursor:pointer;padding:0}
+.settling-dots button{display:grid;place-items:center;width:24px;height:24px;border:0;background:transparent;color:white;cursor:pointer;padding:0}
 .settling-dots button::after{content:'';width:4px;height:4px;border-radius:99px;background:#ffffff88;transition:width .25s,background .25s}
 .settling-dots button[aria-pressed=true]::after{width:9px;background:white}
 .settling-link-wrap{display:flex;justify-content:center;align-self:stretch;width:100%;margin-top:auto;padding-top:5px}
@@ -228,29 +223,29 @@ const nav = [{label:'Research',href:'#research'},{label:'Projects',href:'#projec
 
 </style>
 <script>
-const gallery=document.querySelector<HTMLElement>('.settling-carousel');
-if(gallery){
+for(const gallery of document.querySelectorAll<HTMLElement>('.settling-carousel')){
 const track=gallery.querySelector<HTMLElement>('.settling-track')!;
 const controls=gallery.querySelector<HTMLElement>('.settling-dots')!;
 const dots=Array.from(controls.querySelectorAll<HTMLButtonElement>('button[aria-pressed]'));
 const images=Array.from(track.querySelectorAll('img'));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let index=0,hover=false,focused=false,start=0;
+let index=0,hover=false,focused=false,start=0,swiped=false;
 function show(n:number){index=(n+dots.length)%dots.length;images.forEach((img,i)=>img.classList.toggle('active',i===index));track.classList.add('ready');dots.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));}
 controls.hidden=false;show(0);dots.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
 gallery.addEventListener('mouseenter',()=>hover=true);gallery.addEventListener('mouseleave',()=>hover=false);
 gallery.addEventListener('focusin',()=>focused=true);gallery.addEventListener('focusout',e=>{focused=gallery.contains(e.relatedTarget as Node)});
-gallery.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
-gallery.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>40)show(index+(d<0?1:-1))},{passive:true});
+gallery.addEventListener('touchstart',e=>{start=e.touches[0].clientX;swiped=false;},{passive:true});
+gallery.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>40){swiped=true;show(index+(d<0?1:-1));setTimeout(()=>swiped=false,500); }},{passive:true});
+gallery.addEventListener('click',e=>{if(swiped){e.preventDefault();e.stopPropagation();swiped=false;}});
 setInterval(()=>{if(!reduced.matches&&!hover&&!focused&&!document.hidden)show(index+1)},4000);
 }
 // The whole project card opens its README page. The title link, the repository link and the carousel dots keep their own behaviour.
-const projectCard=document.querySelector<HTMLElement>('.project-link[data-href]');
-if(projectCard){
+for(const projectCard of document.querySelectorAll<HTMLElement>('.project-link[data-href]')){
 const target=projectCard.dataset.href!;
 projectCard.addEventListener('click',e=>{
 if((e.target as HTMLElement).closest('a,button'))return;
 if(getSelection()?.toString())return;
+if(e.defaultPrevented)return;
 if(e.metaKey||e.ctrlKey||e.shiftKey)window.open(target,'_blank','noopener');else location.href=target;
 });
 }

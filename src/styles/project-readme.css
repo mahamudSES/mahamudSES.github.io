@@ -1,0 +1,31 @@
+.readme-page{max-width:840px;padding-block:55px 90px}
+.readme-page .eyebrow{margin-bottom:14px}
+.readme-actions{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+.readme-actions h1{text-align:left;margin:0}
+.readme-actions .repo-button{flex:none}
+.repo-button{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 13px;border:1.5px solid var(--accent);border-radius:999px;background:transparent;color:var(--ink);font-size:13px;font-weight:700;line-height:1;transition:background-color .2s ease}
+.repo-button:hover,.repo-button:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.readme-actions h1{font-size:clamp(34px,5vw,56px);overflow-wrap:anywhere}
+.readme h2{font-size:31px;letter-spacing:-.03em;margin:44px 0 16px;padding-top:24px;border-top:1px solid var(--line)}
+.readme p{font-size:16px;line-height:1.75;margin:0 0 14px}
+.readme .lede{font-size:18px;line-height:1.7;margin-bottom:20px}
+.readme .badge-link{display:block;width:fit-content;margin-bottom:12px}
+.readme .badge-link img{height:20px;width:auto}
+.readme .notice{border-left:2px solid var(--gold);padding-left:14px;color:var(--muted)}
+.readme .notice strong{color:var(--ink)}
+.readme code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.9em}
+.readme p code{background:var(--soft);padding:1px 6px}
+.readme pre{margin:16px 0 18px;padding:16px 18px;overflow-x:auto;background:var(--deep);border:1px solid var(--line);color:#e8ecdc;line-height:1.7;font-size:14px}
+.readme pre code{background:none;padding:0;font-size:inherit}
+.readme .table-wrap{margin:18px 0 20px;overflow-x:auto;border:1px solid var(--line);background:var(--white)}
+.readme table{width:100%;border-collapse:collapse;font-size:14.5px}
+.readme th,.readme td{padding:11px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.readme th{background:var(--soft);font-weight:700}
+.readme tbody tr:last-child td{border-bottom:0}
+.readme .math-block{margin:16px 0 18px;padding:16px 14px;overflow-x:auto;border:1px solid var(--line);background:var(--white);text-align:center}
+.readme .math-block .katex{display:inline-block}
+.readme math{font-size:1.35em;font-family:'Latin Modern Math','STIX Two Math','Cambria Math','Noto Sans Math',math,serif}
+.readme figure{margin:30px 0}
+.readme figure img{width:100%;height:auto;padding:10px;background:#fff;border:1px solid var(--line)}
+.readme figcaption{margin-top:11px;font-size:14px;font-style:italic;line-height:1.7;color:var(--muted)}
+@media(max-width:600px){.readme-page{padding-block:36px 70px}.readme-actions{align-items:flex-start;flex-direction:column;gap:14px}.readme h2{font-size:27px}.readme p{font-size:15.5px}.readme .lede{font-size:17px}}
