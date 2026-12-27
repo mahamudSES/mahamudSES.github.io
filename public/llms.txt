@@ -5,13 +5,14 @@
 ## Main pages
 - [Academic portfolio](https://mahamudses.github.io/): Research interests, thesis, ongoing research, selected projects and experience.
 - [Research section](https://mahamudses.github.io/#research): thesis supervision, microplastic–soil aggregate settling and ongoing AI-based microplastic classification.
-- [GeoInset Bangladesh](https://mahamudses.github.io/projects/geoinset-bangladesh/) maps sampling coordinates with Google Earth Engine and Sentinel-2. Includes three before-and-after examples, source code and a Colab notebook.
+- [GeoInset Bangladesh](https://mahamudses.github.io/projects/geoinset-bangladesh/) provides a free no-code browser map generator and editable Google Colab v1.4 workflow. Includes three before-and-after examples and source code.
 - [Academic CV](https://mahamudses.github.io/cv/): Education, academic projects, research experience, laboratory techniques and computing skills.
 - [Download CV](https://mahamudses.github.io/cv.pdf): Public PDF version.
 
 ## GeoInset Bangladesh
-- [Project overview and examples](https://mahamudses.github.io/projects/geoinset-bangladesh/#maps): Open-source Python notebook by Md Mahamud Hasan for generating research sampling location and study area maps in Bangladesh. Examples cover Karnaphuli–Bay of Bengal estuary, Kirtonkhola River and Barishal city.
-- [Quick start](https://mahamudses.github.io/projects/geoinset-bangladesh/#quick-start): Use a title and one or more WGS84 longitude–latitude coordinates or a CSV. Requires the user's own Earth Engine-enabled Google Cloud project. Exports PNG, PDF and JSON metadata with country and district locator insets, north arrows, scale bars and legends.
+- [Project overview and examples](https://mahamudses.github.io/projects/geoinset-bangladesh/#maps): Open-source mapping tool by Md Mahamud Hasan for generating research sampling location and study area maps in Bangladesh. Examples cover Karnaphuli–Bay of Bengal estuary, Kirtonkhola River and Barishal city.
+- [Launch Web App](https://mahamudses.github.io/geoinset-bangladesh/): Free no-code map generator. Enter a title, coordinates in decimal or DMS or CSV, and optional point names. No Earth Engine account or API key. Exports PNG, PDF, JSON and ZIP.
+- [Quick start](https://mahamudses.github.io/projects/geoinset-bangladesh/#quick-start): Choose the web app or editable Colab notebook. Only the notebook requires the user's own Earth Engine-enabled Google Cloud project. Both generate cartographic maps with country and district locator insets, north arrows, scale bars and legends.
 - [Source code](https://github.com/mahamudSES/geoinset-bangladesh) and [v1.4.0 release](https://github.com/mahamudSES/geoinset-bangladesh/releases/tag/v1.4.0).
 - [Google Colab notebook](https://colab.research.google.com/github/mahamudSES/geoinset-bangladesh/blob/main/GeoInset_Bangladesh.ipynb).
 - [Methodology](https://github.com/mahamudSES/geoinset-bangladesh/blob/v1.4.0/METHODOLOGY.md), [data sources and terms](https://github.com/mahamudSES/geoinset-bangladesh/blob/v1.4.0/DATA_SOURCES.md), and [example sampling coordinates](https://github.com/mahamudSES/geoinset-bangladesh/blob/v1.4.0/examples/sampling-points.csv).
