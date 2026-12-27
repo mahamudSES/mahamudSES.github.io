@@ -8,6 +8,8 @@ for (const width of [375, 1280]) {
     const card = page.locator('#projects article').first();
     await expect(card.getByRole('heading')).toHaveText('GeoInset Bangladesh');
     await expect(card.getByRole('link', { name: 'Explore repository' })).toHaveAttribute('href', 'https://github.com/mahamudSES/geoinset-bangladesh');
+    await expect(card.getByRole('link', { name: 'Launch Web App' })).toHaveAttribute('href', 'https://mahamudses.github.io/geoinset-bangladesh/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await expect(card.locator('.settling-track img')).toHaveCount(3);
     await card.getByRole('button', { name: 'Show Barishal city map' }).click();
     await expect(card.getByRole('button', { name: 'Show Barishal city map' })).toHaveAttribute('aria-pressed','true');
@@ -23,6 +25,7 @@ for (const width of [375, 1280]) {
     await card.locator('.project-note').click();
     await expect(page).toHaveURL(/\/projects\/geoinset-bangladesh\/$/);
     await expect(page.locator('h1')).toHaveText('GeoInset Bangladesh');
+    await expect(page.getByRole('link', { name: 'Launch Web App' })).toHaveAttribute('href', 'https://mahamudses.github.io/geoinset-bangladesh/');
     await expect(page.getByRole('link', { name: 'Open In Colab' })).toHaveAttribute('href', /geoinset-bangladesh\/blob\/main\/GeoInset_Bangladesh.ipynb$/);
     await expect(page.getByRole('link', { name: 'Explore repository' })).toHaveAttribute('href', 'https://github.com/mahamudSES/geoinset-bangladesh');
     await expect(page.locator('.readme-page .map-case')).toHaveCount(3);
@@ -48,8 +51,8 @@ test.describe('GeoInset search discovery and crawlable content', () => {
     const canonical = base + path;
     const repo = 'https://github.com/mahamudSES/geoinset-bangladesh';
     await page.goto(path);
-    await expect(page).toHaveTitle('GeoInset Bangladesh | Research Sampling Map Generator');
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /research sampling maps in Bangladesh.*Google Earth Engine.*Sentinel-2/i);
+    await expect(page).toHaveTitle('GeoInset Bangladesh | Free Research Sampling Map Generator');
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Bangladesh research sampling and study area maps online.*Free no-code web app.*Google Colab v1\.4/i);
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical);
@@ -58,6 +61,7 @@ test.describe('GeoInset search discovery and crawlable content', () => {
     const json = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     const graph = json['@graph'];
     const software = graph.find(n => n['@type'] === 'SoftwareSourceCode');
+    const app = graph.find(n => n['@type'] === 'WebApplication');
     const person = graph.find(n => n['@type'] === 'Person');
     const webpage = graph.find(n => n['@type'] === 'WebPage');
     const crumbs = graph.find(n => n['@type'] === 'BreadcrumbList');
@@ -70,6 +74,13 @@ test.describe('GeoInset search discovery and crawlable content', () => {
     expect(crumbs.itemListElement.at(-1).item).toBe(canonical);
     expect(software.citation).toHaveLength(4);
     expect(software.spatialCoverage.name).toBe('Bangladesh');
+    expect(app.url).toBe(base + '/geoinset-bangladesh/');
+    expect(app.isAccessibleForFree).toBe(true);
+    expect(app.isBasedOn['@id']).toBe(software['@id']);
+    expect(webpage.mentions).toContainEqual({ '@id': app['@id'] });
+    await expect(page.locator('#web-quick-start')).toBeVisible();
+    await expect(page.locator('#colab-quick-start')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Launch Web App' })).toHaveAttribute('href', app.url);
     expect(software.image).toHaveLength(6);
     expect(software.image.some(img => img['@id'] === webpage.primaryImageOfPage['@id'])).toBe(true);
     await expect(page.locator('main .project-byline')).toContainText('Md Mahamud Hasan');
@@ -85,9 +96,11 @@ test.describe('GeoInset search discovery and crawlable content', () => {
     }
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toContain('<loc>' + canonical + '</loc>');
+    expect(sitemap).toContain('<loc>' + app.url + '</loc>');
     for (const img of software.image) expect(sitemap).toContain('<image:loc>' + img.contentUrl + '</image:loc>');
     const llms = await (await request.get('/llms.txt')).text();
     expect(llms).toContain(canonical + '#quick-start');
+    expect(llms).toContain(app.url);
     expect(llms).toContain(repo + '/releases/tag/v1.4.0');
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toContain('User-agent: OAI-SearchBot\nAllow: /');
