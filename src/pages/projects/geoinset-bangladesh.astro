@@ -12,18 +12,18 @@ const release = geo.repo + '/blob/v' + geo.version + '/';
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="shell nav-inner"><a class="brand" href="/"><span class="brand-mark">mh<span>.</span></span><span class="brand-text">Mahamud Hasan</span></a><a class="text-link" style="margin-left:auto" href="/#projects">← Portfolio</a></div></header>
 <main id="main" class="readme-page shell">
-  <p class="eyebrow">README · GitHub repository</p>
+  <p class="eyebrow">Research mapping · Open-source software</p>
   <div class="readme-actions">
     <h1>{geo.title}</h1>
     <a class="repo-button" href={geo.repo} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>Explore repository</span></a>
   </div>
   <article class="readme geo-readme">
-    <p class="lede"><a class="badge-link" href={geo.colab} target="_blank" rel="noopener noreferrer"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" width="117" height="20"/></a>
-      {geo.summary}</p>
+    <p class="lede">{geo.summary}</p>
+    <div class="geo-launch-actions"><a class="repo-button" href={geo.webApp} target="_blank" rel="noopener noreferrer">Launch Web App <span aria-hidden="true">↗</span></a><a class="badge-link" href={geo.colab} target="_blank" rel="noopener noreferrer"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" width="117" height="20"/></a></div>
     <p class="project-byline">Developed by <a href="/">{geo.author}</a> · <a href={geo.repo + '/releases/tag/v' + geo.version}>Version {geo.version}</a> · MIT-licensed code</p>
-    <p class="notice">The examples are Sentinel-2 maps generated during v1.4 development. A user-owned Earth Engine-enabled project is required to run the notebook.</p>
+    <p class="notice">The examples are Sentinel-2 maps generated during v1.4 development. A user-owned Earth Engine-enabled project is required only for the notebook, not the web app.</p>
     <h2 id="maps">From sampling points to study area maps</h2>
-    <p>Select locations on an ordinary map, copy the coordinates in longitude, latitude order, and run the notebook. Click either map to view it at full size.</p>
+    <p>Select locations on an ordinary map, copy the coordinates into the web app or run the notebook with longitude, latitude order. Click either map to view it at full size.</p>
     {geo.examples.map((site,i) => (
       <section class="map-case" id={site.id}>
         <h3>{site.name} · {site.points}</h3>
@@ -51,6 +51,10 @@ const release = geo.repo + '/blob/v' + geo.version + '/';
       <li>PNG, PDF and JSON metadata; unique output folders and ZIP download.</li>
     </ul>
     <h2 id="quick-start">Quick start</h2>
+    <h3 id="web-quick-start">No-code web app (recommended for beginners)</h3>
+    <ol><li>Open the <a href={geo.webApp}>GeoInset web map generator</a>.</li><li>Enter a map title and at least one latitude and longitude (decimal or DMS), optionally name each point, or import a CSV file.</li><li>Select Generate map, inspect the preview, then download PNG, PDF, JSON metadata or ZIP.</li></ol>
+    <p>No account, API key or coding required. Live imagery requires an internet connection; the historical water layer does not represent present conditions.</p>
+    <h3 id="colab-quick-start">Python / Google Colab v1.4 (editable workflow)</h3>
     <ol>
       <li>Open the <a href={geo.colab}>GeoInset notebook in Google Colab</a>.</li>
       <li>Create or select your own Google Cloud project, enable the Earth Engine API and register the project for Earth Engine access.</li>
@@ -61,23 +65,23 @@ const release = geo.repo + '/blob/v' + geo.version + '/';
     <p>Coordinates are longitude, latitude in WGS84. CSV columns: <code>longitude,latitude,label</code> (label optional). For Bengali text run the optional font setup. See <a href="https://developers.google.com/earth-engine/guides/access">Earth Engine access</a>. Requirements: Python 3, internet access, an Earth Engine-enabled project and the packages in <a href={release + 'requirements.txt'}>requirements.txt</a>. Do not share credentials.</p>
     <h2 id="methodology">Methodology and reproducibility</h2>
     <p>Title and points → input validation → study extent and administrative boundaries → imagery and optional water layers → cartographic layout → PNG/PDF/JSON.</p>
-    <p>The workflow uses Python, Rasterio, Google Earth Engine and Matplotlib. Direct dependency versions are recorded in <a href={release + 'requirements.txt'}>requirements.txt</a> and example metadata. Live services may change; identical pixels are not guaranteed. See <a href={release + 'METHODOLOGY.md'}>methodology</a> and <a href={release + 'DATA_SOURCES.md'}>data sources</a>.</p>
+    <p>The browser extension uses open Sentinel-2 imagery and geographic context data without Earth Engine authentication. See its <a href={geo.webApp + 'method.html'}>method and sources</a> and <a href={geo.repo + '/blob/main/GeoInset_Web_Extension.zip'}>editable source package</a>. The original notebook workflow uses Python, Rasterio, Google Earth Engine and Matplotlib. Direct dependency versions are recorded in <a href={release + 'requirements.txt'}>requirements.txt</a> and example metadata. Live services may change; identical pixels are not guaranteed. See <a href={release + 'METHODOLOGY.md'}>methodology</a> and <a href={release + 'DATA_SOURCES.md'}>data sources</a>.</p>
     <h2 id="data-sources">Data sources and limitations</h2>
     <ul class="source-list">{geo.sources.map(source => <li><a href={source.url}>{source.name}</a> — {source.purpose}.</li>)}</ul>
     <p>The optional MNDWI water estimates are not independently validated. The JRC layer represents historical water occurrence rather than current conditions. Inspect map labels, scale bars, imagery and source credits before publication.</p>
     <h2 id="faq">FAQ</h2>
     <h3 id="create-sampling-map">How can I create a research sampling location map in Bangladesh?</h3>
-    <p>Use the GeoInset notebook in Colab with your own Earth Engine project. Enter a study-area title and one or more longitude–latitude pairs, or a CSV file. The notebook generates the main map and locator insets automatically.</p>
+    <p>Open the free GeoInset web app, enter a study-area title and one or more coordinates, or upload a CSV. It generates the main map and locator insets automatically. For code customization, use the Colab notebook with your own Earth Engine project.</p>
     <h3 id="single-point">Can I create a map from just one GPS point?</h3>
     <p>Yes. A single coordinate is enough, and multiple points are also supported. The Barishal urban example demonstrates the single-point workflow.</p>
     <h3 id="coverage">Can I use this for another river or location?</h3>
-    <p>Yes, for locations in Bangladesh and within 10 km of its mapped boundary, with study windows up to 250 km. Replace the title and coordinates.</p>
+    <p>Yes, for locations in Bangladesh. Replace the title and coordinates. The notebook additionally supports locations within 10 km of its mapped boundary, with study windows up to 250 km.</p>
     <h3 id="resolution">Why does satellite imagery look blurred?</h3>
     <p>Sentinel-2 RGB has 10 m native resolution. Higher export DPI does not add spatial detail.</p>
     <h3 id="publication">Can I publish the generated map?</h3>
     <p>Check the applicable dataset terms and retain map credits. Esri imagery requires appropriate service access and publication permissions. The public examples use Sentinel-2.</p>
     <h3 id="cost-license">Is GeoInset free to use?</h3>
-    <p>The source code is free under the MIT license. Earth Engine and imagery services have separate eligibility, access and usage terms.</p>
+    <p>Yes. The web app is free to use without Earth Engine authentication. The original source code is free under the MIT license. Earth Engine and imagery services have separate eligibility, access and usage terms.</p>
     <h2 id="citation">Citation and license</h2>
     <p>Hasan, Md Mahamud. (2026). <cite>GeoInset Bangladesh</cite> (v{geo.version}) [Computer software]. GitHub. <a href={geo.repo + '/releases/tag/v' + geo.version}>Versioned release</a>. See <a href={release + 'CITATION.cff'}>CITATION.cff</a> for citation metadata.</p>
     <p><a href={release + 'LICENSE'}>MIT license</a> applies to original software only. Preserve third-party data and imagery credits.</p>
@@ -92,6 +96,9 @@ const release = geo.repo + '/blob/v' + geo.version + '/';
 .geo-readme ul,.geo-readme ol{padding-left:23px;line-height:1.75;margin:12px 0}
 .geo-readme ul{list-style:disc}
 .geo-readme ol{list-style:decimal}
+.geo-readme .geo-launch-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin:0 0 18px}
+.geo-readme .geo-launch-actions .badge-link{margin:0}
+.geo-readme .geo-launch-actions .repo-button{text-decoration:none;min-height:40px}
 .geo-readme .project-byline{font-size:13px;color:var(--muted)}
 .geo-readme li{margin:6px 0}
 .map-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 28px}
