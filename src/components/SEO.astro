@@ -96,6 +96,7 @@ const website = {
 const isProject = page === 'settling' || isGeo;
 const softwareId = canonical + '#software';
 const breadcrumbId = canonical + '#breadcrumb';
+const webAppId = geo.webApp + '#app';
 const pageData = {
   '@type': page === 'home' ? 'ProfilePage' : 'WebPage',
   '@id': canonical + '#webpage',
@@ -111,7 +112,7 @@ const pageData = {
         author: { '@id': personId },
         mentions: [{ '@id': personId }],
         breadcrumb: { '@id': breadcrumbId },
-        ...(isGeo ? { primaryImageOfPage: { '@id': image + '#image' } } : {}),
+        ...(isGeo ? { primaryImageOfPage: { '@id': image + '#image' }, mentions: [{ '@id': personId }, { '@id': webAppId }] } : {}),
       }
     : {
         mainEntity: { '@id': personId },
@@ -169,6 +170,16 @@ const software = isGeo ? {
     creator: { '@id': personId },
   })),
 };
+const webApp = {
+  '@type': 'WebApplication', '@id': webAppId,
+  name: 'GeoInset Bangladesh — Web Map Generator', url: geo.webApp,
+  description: 'Free no-code study area and research sampling map generator for Bangladesh. Enter a title and WGS84 coordinates or CSV; no Earth Engine authentication required.',
+  applicationCategory: 'EducationalApplication', operatingSystem: 'Any', browserRequirements: 'Modern web browser with JavaScript and internet access',
+  isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  author: { '@id': personId }, isBasedOn: { '@id': softwareId },
+  featureList: ['Decimal and DMS coordinates', 'Custom sampling point names', 'CSV import', 'Sentinel-2 imagery', 'Country and district locator insets', 'PNG, PDF, JSON and ZIP exports'],
+  spatialCoverage: { '@type': 'Country', name: 'Bangladesh' },
+};
 const breadcrumb = {
   '@type': 'BreadcrumbList',
   '@id': breadcrumbId,
@@ -178,7 +189,7 @@ const breadcrumb = {
   ],
 };
 const graph = isProject
-  ? [person, website, pageData, university, department, software, breadcrumb]
+  ? [person, website, pageData, university, department, software, breadcrumb, ...(isGeo ? [webApp] : [])]
   : [person, website, pageData, university, department, supervisor, thesis];
 const schema = { '@context': 'https://schema.org', '@graph': graph };
 // Prevent literal closing-tag sequences from breaking the JSON-LD script.
