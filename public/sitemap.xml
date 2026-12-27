@@ -4,7 +4,7 @@
   <url><loc>https://mahamudses.github.io/cv/</loc></url>
   <url>
     <loc>https://mahamudses.github.io/projects/geoinset-bangladesh/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://mahamudses.github.io/images/geoinset/karnaphuli-input.png</image:loc></image:image>
     <image:image><image:loc>https://mahamudses.github.io/images/geoinset/karnaphuli.jpg</image:loc></image:image>
     <image:image><image:loc>https://mahamudses.github.io/images/geoinset/kirtonkhola-input.png</image:loc></image:image>
@@ -12,4 +12,5 @@
     <image:image><image:loc>https://mahamudses.github.io/images/geoinset/barishal-input.png</image:loc></image:image>
     <image:image><image:loc>https://mahamudses.github.io/images/geoinset/barishal.jpg</image:loc></image:image>
   </url>
+  <url><loc>https://mahamudses.github.io/geoinset-bangladesh/</loc></url>
 </urlset>
